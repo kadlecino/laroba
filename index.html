@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="cs" data-type="service" data-radius="soft" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LAROBA group: úklid firem, kanceláří a hal, Vysoké Mýto</title>
+<meta name="description" content="Pravidelný úklid kanceláří, výrobních a skladových hal, mytí oken a úklid po stavbě pro firmy z Vysokého Mýta a okolí. Vlastní technika a prostředky.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LAROBA group: úklid pro firmy z Vysokého Mýta a okolí">
+<meta property="og:description" content="Kanceláře, haly, sklady, okna i úklid po stavbě. Uklízíme mimo vaši pracovní dobu.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff">
+<!-- <link rel="canonical" href="https://www.laroba.cz/"> -->
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #ffffff; --p-surface: #eef4f4; --p-ink: #26292b; --p-muted: #5c6467;
+  --p-accent: #0b7a80; --p-accent-ink: #ffffff; --p-action: #0b7a80; --p-action-ink: #ffffff;
+  --p-inv-bg: #26292b; --p-inv-surface: #333638; --p-inv-ink: #ffffff; --p-inv-muted: #a5a7a7;
+  --p-inv-accent: #14a9b0; --p-inv-accent-ink: #111111; --p-inv-action: #0b7a80; --p-inv-action-ink: #ffffff;
+  --font-display: "Hanken Grotesk", system-ui, sans-serif;
+  --font-text: "Hanken Grotesk", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.038em;
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/photo-chapters/moment.js">
+<style>
+  /* the client's logo: the teal L, LAROBA in dark grey, GROUP in teal under its end */
+  .logo { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; }
+  .logo__l { width: 26px; height: 30px; flex: none; }
+  .logo__word { position: relative; display: inline-block; white-space: nowrap; line-height: 1; font-weight: 700; letter-spacing: .02em; font-size: 21px; }
+  .logo__word::after { content: "GROUP"; position: absolute; right: 0; top: calc(100% + 2px); font-size: 10px; font-weight: 600; letter-spacing: .08em; color: #0b7a80; }
+  .ground-inverse .logo__word::after { color: #14a9b0; }
+  #sluzby .panel { --p-h: 620px; }
+  @media (max-width: 1023px) { #sluzby .panel { --p-h: 300px; } }
+  #poptavka .frame--fill { height: 100%; min-height: 420px; }
+  .form textarea { min-height: 112px; }
+  .form .field:has(textarea) { grid-column: 1 / -1; }
+</style>
+</head>
+<body>
+<!-- type: service
+     deal: hero photo, nav nav-mega, close close-photo, footer footer-dark, rhythm space, buttons arrow, mark: the client's own logo, grounds none
+     palette: the client's brand (white bag, teal L, dark grey wordmark) via start.mjs brand; the teal darkened to #0b7a80 for white button text, type hanken
+     sections: hero photo, bento of five services in photographs, photo-band (night cleaning), photo-chapters, booking-form, close-photo
+     moments: photo-chapters in #postup -->
+
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Přejít na obsah</a>
+    <a class="nav__logo logo" href="#top" aria-label="LAROBA group, na začátek stránky">
+      <svg class="logo__l" viewBox="0 0 26 30" aria-hidden="true"><path fill="#14a9b0" d="M0 0h8.5v21.5H26V30H7a7 7 0 0 1-7-7Z"/></svg>
+      <span class="logo__word">LAROBA</span>
+    </a>
+    <nav class="nav__links" aria-label="Hlavní">
+      <div class="nav__item">
+        <a class="nav__link" href="#sluzby">Služby <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Pravidelný úklid</p>
+              <a href="#sluzby">Kanceláře a firmy<span>Denně, týdně nebo podle dohody</span></a>
+              <a href="#sluzby">Výrobní a skladové haly<span>Podlahy, šatny, sociální zázemí</span></a>
+              <a href="#sluzby">Podlahy a koberce<span>Strojní mytí a čištění</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Jednorázově</p>
+              <a href="#sluzby">Okna a prosklené fasády<span>I ve výšce z plošiny</span></a>
+              <a href="#sluzby">Úklid po stavbě<span>Prach, malta a zbytky obalů</span></a>
+              <a href="#poptavka">Poptávka úklidu<span>Prohlídka a cena zdarma</span></a>
+            </div>
+            <a class="menu-card span-3 start-10" href="#sluzby">
+              <div class="panel"><img class="frame__img" src="assets/img/u-Rcsa_Rg77Tc-1200.webp" alt="Tři pracovníci na lanech myjí okna vysoké bílé budovy" loading="lazy" data-source="library" data-subject="mytí fasády"></div>
+              <span class="t-card">Okna ve výšce</span>
+              <span class="t-small muted">Prosklené fasády a světlíky</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#postup">Jak začneme</a></div>
+      <div class="nav__item"><a class="nav__link" href="#poptavka">Kontakt</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#poptavka">Poptat úklid</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--photo" data-enter data-calm="left" aria-labelledby="hero-h">
+    <img class="hero__bg" data-phone-fill src="assets/img/u-0FTI9ceTUOc.webp" srcset="assets/img/u-0FTI9ceTUOc-780x975.webp 780w, assets/img/u-0FTI9ceTUOc-1200.webp 1200w, assets/img/u-0FTI9ceTUOc.webp 2400w" sizes="100vw" alt="Pracovník úklidu myje mopem světlou podlahu chodby u modrých dveří" style="--ly-pos: 60% 50%; --ly-pos-phone: 55% 60%" fetchpriority="high" data-source="library" data-subject="úklid kanceláře">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__text">
+        <h1 id="hero-h">Úklid firem, kanceláří a&nbsp;hal ve Vysokém Mýtě</h1>
+        <p class="hero__lead">Ráno přijdete do čisté firmy. Uklízíme kanceláře, výrobu a sklady, myjeme okna a uklízíme po stavbě.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#poptavka">Poptat úklid<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#sluzby">Prohlédnout služby</a></div>
+      </div>
+      <dl class="hero__facts">
+        <div><dt>Sídlo</dt><dd>Vysoké Mýto</dd></div>
+        <div><dt>Kde uklízíme</dt><dd data-assumed>Pardubický kraj</dd></div>
+        <div><dt>Smlouva</dt><dd data-assumed>Měsíční paušál</dd></div>
+        <div><dt>Prohlídka a cena</dt><dd data-assumed>Zdarma</dd></div>
+      </dl>
+    </div></div>
+  </section>
+
+  <section class="section" id="sluzby" style="--h: 2; --hm: 3" aria-labelledby="sluzby-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="sluzby-h">Úklid kanceláří, hal i&nbsp;oken. <span class="muted">Jedna firma na všechny vaše prostory.</span></h2></div>
+      <div class="grid">
+        <article class="card card--row card--open span-8">
+          <h3>Uklízíme kanceláře</h3>
+          <p>Stoly, kuchyňky, toalety a koše. Denně, týdně, nebo jak se domluvíme.</p>
+          <div class="panel"><img class="frame__img" src="assets/img/u-9gPKrsbGmc-1200.webp" srcset="assets/img/u-9gPKrsbGmc-1200.webp 1200w, assets/img/u-9gPKrsbGmc.webp 2000w" sizes="(min-width: 1024px) 60vw, 100vw" alt="Ruce v modrých rukavicích otírají tmavý pracovní stůl hadříkem a sprejem" loading="lazy" style="object-position: 50% 60%" data-source="library" data-subject="úklid kanceláře"></div>
+        </article>
+        <article class="card card--row card--open span-4">
+          <h3>Myjeme okna a výlohy</h3>
+          <p>Okna, rámy a prosklené stěny. Ve výšce z plošiny.</p>
+          <div class="panel"><img class="frame__img" src="assets/img/u-BuDD1HGco-4-1200.webp" alt="Pracovník na nůžkové plošině myje velké prosklené okno budovy" loading="lazy" data-source="library" data-subject="mytí oken"></div>
+        </article>
+        <article class="card card--row card--open span-4">
+          <h3>Uklízíme haly a sklady</h3>
+          <p>Podlahy hal, šatny, sprchy a zázemí pro směny.</p>
+          <div class="panel"><img class="frame__img" src="assets/img/u-lXJp_XFNJ9U-1200.webp" alt="Pracovníci v reflexních vestách ošetřují podlahu prázdné skladové haly" loading="lazy" data-source="library" data-subject="hala"></div>
+        </article>
+        <article class="card card--row card--open span-4">
+          <h3>Myjeme podlahy</h3>
+          <p>Strojní mytí dlažby a betonu i čištění koberců.</p>
+          <div class="panel"><img class="frame__img" src="assets/img/u-dc38HdQR1M-1200.webp" alt="Ruka ve žluté rukavici myje mopem mokrou podlahu, voda se třpytí" loading="lazy" data-source="library" data-subject="mytí podlahy"></div>
+        </article>
+        <article class="card card--row card--open span-4">
+          <h3>Uklízíme po stavbě</h3>
+          <p>Prach, malta a obaly pryč. Předáte čisté prostory.</p>
+          <div class="panel"><img class="frame__img" src="assets/img/u-2Az1mFD1NCw-1200.webp" alt="Nová prázdná místnost s velkými okny, dřevěnou podlahou a lustrem" loading="lazy" data-source="library" data-subject="prostory po stavbě"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="vecer" aria-labelledby="vecer-h">
+    <div class="wrap">
+      <div class="photo-band">
+        <img src="assets/img/u-3hO8igCybds.webp" alt="Silueta pracovníka, který večer myje podlahu u prosklených dveří budovy" loading="lazy" style="object-position: 65% 50%" data-source="library" data-subject="večerní úklid">
+        <div class="photo-band__text">
+      <h2 id="vecer-h">Uklízíme, když vaše firma spí</h2>
+      <p data-assumed>Večer, v noci nebo o víkendu. Vaši lidé nás ani nepotkají.</p>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="postup" data-moment="photo-chapters" aria-labelledby="postup-h">
+    <div class="wrap mo-ph">
+      <div class="mo-ph__head"><h2 id="postup-h">Jak začneme uklízet u vás</h2><p>Od první prohlídky po pravidelný úklid. Stroje ani prostředky nemusíte kupovat.</p></div>
+      <ol class="mo-ph__list">
+        <li class="mo-ph__ch">
+          <figure class="mo-ph__pic"><img src="assets/img/u-MwW-zrkYSIU.webp" alt="Pracovník úklidu v prostorné bílé vstupní hale firmy" width="2400" height="1600"></figure>
+          <h3>Prohlídka a cenová nabídka</h3>
+          <p>Přijedeme, projdeme s vámi prostory a domluvíme, co a jak často uklízet. Pak pošleme nabídku.</p>
+        </li>
+        <li class="mo-ph__ch">
+          <figure class="mo-ph__pic"><img src="assets/img/u-TpNA_02AzXY.webp" alt="Pracovník v modrém oblečení a rukavicích myje bílou podlahu mopem" width="2400" height="1600"></figure>
+          <h3>Vlastní technika a prostředky</h3>
+          <p>Vozíme si vysavače, stroje na podlahy i čisticí prostředky. Vy nic nenakupujete ani neskladujete.</p>
+        </li>
+        <li class="mo-ph__ch">
+          <figure class="mo-ph__pic"><img src="assets/img/u-yWwob8kwOCk.webp" alt="Čistá chodba kanceláří s prosklenými stěnami a černými rámy" width="2400" height="1600"></figure>
+          <h3>Úklid podle plánu</h3>
+          <p>Uklízíme ve dny a časy ze smlouvy. Když něco chybí, stačí zavolat a doděláme to.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="poptavka" aria-labelledby="poptavka-h">
+    <div class="wrap grid grid--top fill">
+      <div class="span-6 stack-5">
+        <div class="section-head">
+          <h2 id="poptavka-h">Poptat úklid</h2>
+          <p>Napište, jaké prostory máte a jak často chcete uklízet. Ozveme se, domluvíme prohlídku a pošleme cenu. Nebo volejte Ivetě Prchalové na <a class="link" href="tel:+420792302211">+420 792 302 211</a>.</p>
+        </div>
+      <form class="form" action="mailto:poptavka@laroba.example" method="post" enctype="text/plain" data-sending="Odesíláme" data-failed="Poptávku se nepodařilo odeslat. Zkuste to znovu, nebo zavolejte." data-sent="Poptávka je odeslaná. Ozveme se do dvou pracovních dnů." novalidate>
+        <div class="field"><label for="f-firma">Firma</label>
+          <input id="f-firma" name="firma" type="text" autocomplete="organization" required aria-describedby="f-firma-err">
+          <p class="field__error" id="f-firma-err" hidden>Napište název firmy.</p></div>
+        <div class="field"><label for="f-name">Jméno a příjmení</label>
+          <input id="f-name" name="jmeno" type="text" autocomplete="name" required aria-describedby="f-name-err">
+          <p class="field__error" id="f-name-err" hidden>Napište své jméno.</p></div>
+        <div class="field"><label for="f-email">E-mail</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">
+          <p class="field__error" id="f-email-err" hidden>Napište e-mail se zavináčem, třeba jana@firma.cz.</p></div>
+        <div class="field"><label for="f-tel">Telefon</label>
+          <input id="f-tel" name="telefon" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="f-tel-err">
+          <p class="field__error" id="f-tel-err" hidden>Napište telefon.</p></div>
+        <div class="field"><label for="f-what">Prostory a jak často uklízet</label>
+          <textarea id="f-what" name="prostory" rows="4" required aria-describedby="f-what-err"></textarea>
+          <p class="field__error" id="f-what-err" hidden>Napište pár slov o prostorech, třeba kanceláře 300 m², 3× týdně.</p></div>
+        <div class="btn-row"><button class="btn btn--primary" type="submit">Poptat úklid</button></div>
+        <p class="form__status" role="status" data-form-status></p>
+        <p class="t-small muted">Odpovíme do dvou pracovních dnů. Údaje použijeme jen k odpovědi.</p>
+      </form>
+      </div>
+      <div class="frame frame--photo frame--fill span-6 start-7"><img class="frame__img" src="assets/img/u-Iu6parQAO-U-1200.webp" alt="Úklidový vozík a vysavač na dlouhé chodbě s kobercem" loading="lazy" data-source="library" data-subject="úklidový vozík"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--photo">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Domluvte si prohlídku prostor</h2><p class="t-lead">Přijedeme, prohlédneme prostory a pošleme cenu úklidu.</p></div>
+        <a class="btn btn--primary" href="#poptavka">Poptat úklid<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <div class="close__media"><img src="assets/img/u-Ugnm0F4e00U.webp" alt="Uklizená velká kancelář s řadami stolů a počítačů pod stropními světly" loading="lazy" data-source="library" data-subject="uklizená kancelář"></div>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo logo" href="#top" aria-label="LAROBA group, na začátek stránky">
+            <svg class="logo__l" viewBox="0 0 26 30" aria-hidden="true"><path fill="#14a9b0" d="M0 0h8.5v21.5H26V30H7a7 7 0 0 1-7-7Z"/></svg>
+            <span class="logo__word">LAROBA</span>
+          </a>
+          <p class="footer__lede">Úklid firem, kanceláří a hal. Vysoké Mýto a okolí.</p>
+        </div>
+        <div class="span-3 start-7 footer__col"><h3>Služby</h3><ul><li><a href="#sluzby">Kanceláře a firmy</a></li><li><a href="#sluzby">Haly a sklady</a></li><li><a href="#sluzby">Okna a úklid po stavbě</a></li></ul></div>
+        <div class="span-3 footer__col"><h3>Kontakt</h3><ul><li><a href="tel:+420792302211">+420 792 302 211</a></li><li><a href="#poptavka">Poptávkový formulář</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 LAROBA s.r.o.</span>
+        <a class="credits" href="credits.html">Fotografie: Unsplash</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Rychlé akce">
+  <a class="btn btn--primary" href="#poptavka">Poptat úklid</a>
+</nav>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+</body>
+</html>
