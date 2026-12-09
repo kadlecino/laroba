@@ -50,7 +50,9 @@
   .logo__word { position: relative; display: inline-block; white-space: nowrap; line-height: 1; font-weight: 700; letter-spacing: .02em; font-size: 21px; }
   .logo__word::after { content: "GROUP"; position: absolute; right: 0; top: calc(100% + 2px); font-size: 10px; font-weight: 600; letter-spacing: .08em; color: #0b7a80; }
   .ground-inverse .logo__word::after { color: #14a9b0; }
-  #sluzby .panel { --p-h: 620px; }
+  /* the services grow with their photographs, never a fixed number of screens (no gap on tall monitors) */
+  main > section#sluzby { height: auto; min-height: 100svh; }
+  #sluzby .panel { --p-h: clamp(300px, 26vw, 480px); }
   @media (max-width: 1023px) { #sluzby .panel { --p-h: 300px; } }
   #poptavka .frame--fill { height: 100%; min-height: 420px; }
   .form textarea { min-height: 112px; }
@@ -126,7 +128,7 @@
     </div></div>
   </section>
 
-  <section class="section" id="sluzby" style="--h: 2; --hm: 3" aria-labelledby="sluzby-h">
+  <section class="section" id="sluzby" aria-labelledby="sluzby-h">
     <div class="wrap">
       <div class="section-head"><h2 id="sluzby-h">Úklid kanceláří, hal i&nbsp;oken. <span class="muted">Jedna firma na všechny vaše prostory.</span></h2></div>
       <div class="grid">
