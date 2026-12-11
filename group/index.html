@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>LAROBA GROUP: úklid, stavby a půjčovna, rodinná firma z Vysokého Mýta</title>
-<meta name="description" content="LAROBA GROUP je česká rodinná skupina tří divizí: CLEAN uklízí firmy i domácnosti, BUILD staví a rekonstruuje, RENT půjčuje auta a nářadí a opravuje vozy.">
+<title>LAROBA GROUP: úklid a stavby, rodinná firma z Vysokého Mýta</title>
+<meta name="description" content="LAROBA GROUP je česká rodinná skupina. LAROBA CLEAN uklízí firmy i domácnosti, LAROBA BUILD staví a rekonstruuje domy.">
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website">
 <meta property="og:title" content="LAROBA GROUP: vaše potřeby, naše řešení">
-<meta property="og:description" content="Úklid, stavby a půjčovna z jedné rodinné firmy. Pardubický a Královéhradecký kraj.">
+<meta property="og:description" content="Úklid a stavby z jedné rodinné firmy. Pardubický a Královéhradecký kraj.">
 <meta property="og:image" content="share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -49,7 +49,7 @@
   /* anthracite, the colour of the uniforms, carries the hero, the story and the footer */
   .ground-inverse .btn--secondary { color: #fff; border-color: rgba(255,255,255,.5); }
   /* hero: the three divisions as three tall photographs, each a link */
-  .hub { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-3); height: 100%; }
+  .hub { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); height: 100%; }
   .hub a { position: relative; display: block; border-radius: var(--r-lg); overflow: hidden; color: #fff; text-decoration: none; isolation: isolate; }
   .hub img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
   .hub a::after { content: ""; position: absolute; inset: 35% 0 0; background: linear-gradient(transparent, rgba(16,18,20,.94) 70%); z-index: -1; }
@@ -68,7 +68,7 @@
   .div-card h3 { font-size: 22px; line-height: 1.25; }
   .div-card ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 0; color: var(--muted); }
   .div-card li { padding: 6px 0; border-top: 1px solid var(--line); }
-  .div-card .panel { --p-h: clamp(190px, 14vw, 250px); margin: 0; border-radius: var(--r-lg); overflow: hidden; }
+  .div-card .panel { --p-h: clamp(200px, 17vw, 300px); margin: 0; border-radius: var(--r-lg); overflow: hidden; }
   .div-card .btn { align-self: flex-start; margin-top: auto; }
   /* values: six short lines beside the photograph */
   .values { row-gap: var(--s-5); margin-top: var(--s-6); }
@@ -102,7 +102,6 @@
     <nav class="nav__links" aria-label="Hlavní">
       <div class="nav__item"><a class="nav__link" href="#divize">Divize</a></div>
       <div class="nav__item"><a class="nav__link" href="#pribeh">O nás</a></div>
-      <div class="nav__item"><a class="nav__link" href="#rent">RENT</a></div>
       <div class="nav__item"><a class="nav__link" href="#kontakt">Kontakt</a></div>
     </nav>
     <div class="nav__actions">
@@ -118,16 +117,15 @@
   <section class="hero hero--split ground-inverse" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-5">
-        <h1 id="hero-h">Úklid, stavby a&nbsp;půjčovna z&nbsp;jedné rodinné firmy</h1>
-        <p class="hero__lead">LAROBA GROUP spojuje tři divize pod jedno jméno. CLEAN uklízí firmy i&nbsp;domácnosti, BUILD staví a&nbsp;rekonstruuje, RENT půjčuje auta a&nbsp;nářadí.</p>
+        <h1 id="hero-h">Úklid a&nbsp;stavby z&nbsp;jedné rodinné firmy</h1>
+        <p class="hero__lead">LAROBA GROUP spojuje dvě divize pod jedno jméno. CLEAN uklízí firmy i&nbsp;domácnosti, BUILD staví a&nbsp;rekonstruuje domy.</p>
         <div class="btn-row"><a class="btn btn--primary" href="#kontakt">Poslat poptávku</a><a class="btn btn--secondary" href="#divize">Vybrat divizi</a></div>
         <p class="hero__facts-row"><span><b>Pardubický</b> a&nbsp;<b>Královéhradecký</b> kraj</span><span>Telefon <b><a href="tel:+420792330303">792 330 303</a></b></span></p>
       </div>
       <div class="hero__media hub-wrap span-6 start-7">
         <div class="hub">
-          <a href="../"><img src="../assets/g/clean-sklo-1200.webp" alt="Umyté prosklené dveře kanceláře" fetchpriority="high" data-source="generated"><span class="hub__name"><b>LAROBA <i>CLEAN</i></b><span>Úklidové práce</span></span></a>
+          <a href="../c/"><img src="../assets/g/clean-sklo-1200.webp" alt="Umyté prosklené dveře kanceláře" fetchpriority="high" data-source="generated"><span class="hub__name"><b>LAROBA <i>CLEAN</i></b><span>Úklidové práce</span></span></a>
           <a href="../build/"><img src="../assets/g/strecha-1200.webp" alt="Rozpracovaná střecha rodinného domu s antracitovými taškami" data-source="generated"><span class="hub__name"><b>LAROBA <i>BUILD</i></b><span>Stavební práce</span></span></a>
-          <a href="#rent"><img src="../assets/g/servis-1200.webp" alt="Osobní auto na zvedáku v čisté dílně autoservisu" data-source="generated"><span class="hub__name"><b>LAROBA <i>RENT</i></b><span>Půjčovna a servis</span></span></a>
         </div>
       </div>
     </div></div>
@@ -135,28 +133,21 @@
 
   <section class="section" id="divize" aria-labelledby="divize-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="divize-h">Tři divize LAROBA GROUP</h2><p>Každá má svůj tým a svého vedoucího. Spojuje je jedno jméno a stejný přístup k zákazníkům.</p></div>
+      <div class="section-head"><h2 id="divize-h">Divize LAROBA GROUP</h2><p>Každá má svůj tým a svého vedoucího. Spojuje je jedno jméno a stejný přístup k zákazníkům.</p></div>
       <div class="grid">
-        <article class="div-card span-4">
+        <article class="div-card span-6">
           <img class="div-logo" src="../assets/logo/laroba-clean.png" alt="LAROBA CLEAN" width="474" height="120">
           <h3>Méně starostí. Více času na to, co je důležité.</h3>
           <ul><li>Pravidelný úklid firem a kanceláří</li><li>Úklid domácností a po rekonstrukci</li><li>Mytí oken, koberců a čalounění</li></ul>
           <div class="panel"><img class="frame__img" src="../assets/g/clean-hala-1200.webp" alt="Strojně umytá podlaha skladové haly" loading="lazy" data-source="generated"></div>
-          <a class="btn btn--primary" href="../">Na web LAROBA CLEAN</a>
+          <a class="btn btn--primary" href="../c/">Na web LAROBA CLEAN</a>
         </article>
-        <article class="div-card span-4">
+        <article class="div-card span-6">
           <img class="div-logo" src="../assets/logo/laroba-build.png" alt="LAROBA BUILD" width="475" height="120">
           <h3>Od hrubé stavby k&nbsp;poslednímu detailu.</h3>
           <ul><li>Hrubé stavby a střechy</li><li>Rekonstrukce a zateplení domů</li><li>Dlažby a dokončení interiérů</li></ul>
           <div class="panel"><img class="frame__img" src="../assets/g/hruba-1200.webp" alt="Hrubá stavba rodinného domu z cihelných bloků s lešením" loading="lazy" data-source="generated"></div>
           <a class="btn btn--primary" href="../build/">Na stránku LAROBA BUILD</a>
-        </article>
-        <article class="div-card span-4">
-          <img class="div-logo" src="../assets/logo/laroba-rent.png" alt="LAROBA RENT" width="475" height="120">
-          <h3>K&nbsp;dispozici, když nás potřebujete.</h3>
-          <ul><li>Pronájem aut a náhradní vozidla</li><li>Autoservis, pneuservis a odtah</li><li>Půjčovna ručního a elektrického nářadí</li></ul>
-          <div class="panel"><img class="frame__img" src="../assets/g/naradi-1200.webp" alt="Elektrické nářadí k zapůjčení srovnané na kovových regálech" loading="lazy" data-source="generated"></div>
-          <a class="btn btn--primary" href="#rent">Co nabízí RENT</a>
         </article>
       </div>
     </div>
@@ -187,25 +178,6 @@
     </div>
   </section>
 
-  <section class="section" id="rent" aria-labelledby="rent-h">
-    <div class="wrap grid grid--top fill">
-      <div class="span-6">
-        <div class="section-head">
-          <h2 id="rent-h">Auta, nářadí a&nbsp;servis od LAROBA RENT</h2>
-          <p>RENT vznikla z potřeb našich vlastních divizí. Auta a stroje, které zrovna nepotřebujeme, půjčíme vám.</p>
-        </div>
-        <div class="rent-list">
-          <p><b>Pronájem aut.</b> Osobní auta, náhradní vozidla i vícemístné dodávky.</p>
-          <p><b>Autoservis.</b> Opravy, pravidelná údržba a diagnostika.</p>
-          <p><b>Pneuservis a klimatizace.</b> Přezutí, vyvážení a plnění klimatizací.</p>
-          <p><b>Odtah vozidel.</b> Odtáhneme auto a zajistíme náhradní vůz.</p>
-          <p><b>Půjčovna nářadí.</b> Řezačky, sbíječky a další nářadí podle dostupnosti.</p>
-        </div>
-      </div>
-      <div class="frame frame--photo frame--fill span-6 start-7"><img class="frame__img" src="../assets/g/servis-1200.webp" alt="Osobní auto na dvousloupovém zvedáku v dílně, vedle regál s pneumatikami" loading="lazy" data-source="generated"></div>
-    </div>
-  </section>
-
   <section class="section" id="kontakt" aria-labelledby="kontakt-h">
     <div class="wrap grid grid--top fill">
       <div class="span-5 stack-5">
@@ -219,8 +191,6 @@
               <option value="uklid-firma">Úklid firmy nebo kanceláří</option>
               <option value="uklid-domacnost">Úklid domácnosti</option>
               <option value="stavba">Stavba nebo rekonstrukce</option>
-              <option value="pronajem">Pronájem auta nebo nářadí</option>
-              <option value="servis">Autoservis, pneuservis nebo odtah</option>
             </select></div>
           <div class="field"><label for="f-name">Jméno a příjmení</label>
             <input id="f-name" name="jmeno" type="text" autocomplete="name" required aria-describedby="f-name-err">
@@ -254,7 +224,7 @@
           <a class="nav__logo logo" href="#top" aria-label="LAROBA GROUP, na začátek stránky"><img src="../assets/logo/laroba-lgroup-white.png" alt="LAROBA GROUP" width="476" height="120"></a>
           <p class="footer__lede">Česká rodinná skupina. Vysoké Mýto, Pardubický a Královéhradecký kraj.</p>
         </div>
-        <div class="span-3 start-7 footer__col"><h3>Divize</h3><ul><li><a href="../">LAROBA CLEAN</a></li><li><a href="../build/">LAROBA BUILD</a></li><li><a href="#rent">LAROBA RENT</a></li></ul></div>
+        <div class="span-3 start-7 footer__col"><h3>Divize</h3><ul><li><a href="../c/">LAROBA CLEAN</a></li><li><a href="../build/">LAROBA BUILD</a></li></ul></div>
         <div class="span-3 footer__col"><h3>Kontakt</h3><ul><li><a href="tel:+420792330303">792 330 303</a></li><li><a href="#kontakt">Poptávkový formulář</a></li></ul></div>
       </div>
       <div class="footer__legal">
