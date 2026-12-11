@@ -68,8 +68,10 @@
   .div-card h3 { font-size: 22px; line-height: 1.25; }
   .div-card ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 0; color: var(--muted); }
   .div-card li { padding: 6px 0; border-top: 1px solid var(--line); }
-  .div-card .panel { --p-h: clamp(200px, 17vw, 300px); margin: 0; border-radius: var(--r-lg); overflow: hidden; }
+  .div-card .panel { --p-h: clamp(200px, 15vw, 270px); margin: 0; border-radius: var(--r-lg); overflow: hidden; }
   .div-card .btn { align-self: flex-start; margin-top: auto; }
+  /* the story statement sits in the middle of its screen, not on top of an empty one */
+  #pribeh > .wrap { height: 100%; display: flex; flex-direction: column; justify-content: center; }
   /* values: six short lines beside the photograph */
   .values { row-gap: var(--s-5); margin-top: var(--s-6); }
   .values__band { height: clamp(180px, 16vw, 260px); margin-top: var(--s-6); }
@@ -164,7 +166,7 @@
     <div class="wrap">
       <div class="section-head">
         <h2 id="hodnoty-h">Na čem LAROBA stojí</h2>
-        <p>Oba zakladatelé roky podnikali každý sám. Pak spojili firmy pod jednu rodinnou značku. Chceme růst, ale zákazník pro nás nikdy nebude jen číslo.</p>
+        <p>Oba zakladatelé roky podnikali každý sám. Pak spojili firmy pod jednu rodinnou značku. Nové obory nepřidáváme, zlepšujeme ty stávající. Zákazník pro nás nikdy nebude jen číslo.</p>
       </div>
       <div class="grid values">
         <div class="span-4"><h3>Individualita</h3><p>Malá domácnost má stejný nárok na respekt jako velká firma.</p></div>

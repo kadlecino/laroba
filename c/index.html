@@ -45,15 +45,16 @@
   /* the client's own logo files (brand manual): dark on light, white on the dark footer */
   .logo img { display: block; height: 40px; width: auto; }
   .footer .logo img { height: 48px; }
-  #poptavka .form .field:has(select) { grid-column: 1 / -1; }
   #poptavka .form select { min-height: 50px; font-size: 16px; }
   .hero--pano .hero__in { justify-content: flex-start; gap: var(--s-7); }
   .hero--pano h1 { font-size: clamp(44px, 5.4vw, 84px); line-height: 1.02; }
   .hero--pano .hero__top { align-items: end; }
   .hero--pano .hero__side { display: grid; gap: var(--s-5); }
   .hero__pano { margin: 0; flex: 1; min-height: 260px; border-radius: var(--r-lg); overflow: hidden; }
+  .hero__pano picture { display: block; height: 100%; }
   .hero__pano img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; display: block; }
   @media (max-width: 1023px) { .hero__pano { flex: none; height: 300px; } }
+  @media (max-width: 639px) { .hero__pano { height: 260px; } }
   /* why us: four short reasons in two columns beside one tall photograph */
   .reasons { display: grid; grid-template-columns: 1fr; gap: var(--s-4); margin-top: var(--s-6); }
   .reasons__n { width: auto; height: auto; background: none; border-radius: 0; display: block; margin-bottom: 2px; }
@@ -67,8 +68,20 @@
   #rano .develop { margin: var(--s-7) 0 0; border-radius: var(--r-lg); overflow: hidden; height: clamp(300px, 36vw, 560px); }
   #rano .develop > img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .faq { margin-top: 0; }
+  /* offer: companies and households, each with regular, general and one-off cleaning */
+  #nabidka > .wrap { height: 100%; display: flex; flex-direction: column; justify-content: center; }
+  .offer { margin-top: var(--s-6); row-gap: var(--s-5); }
+  .offer__card { background: var(--surface); border-radius: var(--r-lg); padding: var(--s-6); display: flex; flex-direction: column; gap: var(--s-4); }
+  .offer__card h3 { font-size: 22px; }
+  .offer__card dl { margin: 0; display: grid; }
+  .offer__card dl > div { display: grid; grid-template-columns: 170px 1fr; gap: var(--s-4); padding: var(--s-3) 0; border-top: 1px solid var(--line); }
+  .offer__card dt { font-weight: 600; }
+  .offer__card dd { margin: 0; color: var(--muted); }
+  .offer__for { margin-top: auto; font-size: 15px; color: #d4dadb; }
+  .offer__card dd { color: #d4dadb; }
+  @media (max-width: 639px) { .offer__card { padding: var(--s-5); } .offer__card dl > div { grid-template-columns: 1fr; gap: 2px; } }
   /* the enquiry form on a white card */
-  #poptavka .form { background: #fff; padding: var(--s-6); border-radius: var(--r-lg); gap: var(--s-4); box-shadow: 0 1px 0 var(--line); }
+  #poptavka .form { background: #fff; padding: var(--s-5); border-radius: var(--r-lg); gap: var(--s-4); box-shadow: 0 1px 0 var(--line); }
   #poptavka .form input, #poptavka .form textarea { min-height: 50px; font-size: 16px; }
   #poptavka .form .btn-row, #poptavka .form .btn-row .btn { width: 100%; justify-content: center; }
   .form__note { grid-column: 1 / -1; margin: 0; font-size: 14px; color: var(--muted); }
@@ -131,7 +144,7 @@
           <div class="btn-row"><a class="btn btn--primary" href="#poptavka">Poptat úklid</a><a class="btn btn--secondary" href="#sluzby">Co uklízíme</a></div>
         </div>
       </div>
-      <figure class="hero__pano"><img src="img/office.webp" srcset="img/office-1200.webp 1200w, img/office.webp 2800w" sizes="(max-width: 1023px) 100vw, 1280px" alt="Uklizená světlá kancelář v ranním slunci, vyleštěná podlaha, stoly a rostliny" fetchpriority="high" data-source="generated"></figure>
+      <figure class="hero__pano"><picture><source media="(max-width: 639px)" srcset="img/office-780.webp"><img src="img/office.webp" srcset="img/office-1200.webp 1200w, img/office-1600.webp 1600w, img/office.webp 2800w" sizes="(max-width: 1023px) 100vw, 1280px" alt="Uklizená světlá kancelář v ranním slunci, vyleštěná podlaha, stoly a rostliny" fetchpriority="high" data-source="generated"></picture></figure>
     </div></div>
   </section>
 
@@ -144,26 +157,55 @@
           <li class="mo-pc__step">
             <h3>Kanceláře a zasedačky</h3>
             <p>Stoly, podlahy, kuchyňky a toalety. Zasedačku připravíme tak, aby šla hned použít.</p>
-            <figure class="mo-pc__visual"><img src="img/porada.webp" alt="Utřený bílý stůl, šedý hadřík, rozprašovač a notebook u okna" width="2528" height="1696" data-source="generated"></figure>
+            <figure class="mo-pc__visual"><img src="img/porada-1200.webp" alt="Utřený bílý stůl, šedý hadřík, rozprašovač a notebook u okna" width="2528" height="1696" data-source="generated"></figure>
           </li>
           <li class="mo-pc__step">
             <h3>Výrobní haly a sklady</h3>
             <p>Podlahy myjeme strojem, mezi směnami nebo o víkendu, aby provoz neměl prostoje.</p>
-            <figure class="mo-pc__visual"><img src="img/stroj.webp" alt="Strojně umytá podlaha skladové haly se žlutými čarami a mycím strojem" width="2528" height="1696" data-source="generated"></figure>
+            <figure class="mo-pc__visual"><img src="img/stroj-1200.webp" alt="Strojně umytá podlaha skladové haly se žlutými čarami a mycím strojem" width="2528" height="1696" data-source="generated"></figure>
           </li>
           <li class="mo-pc__step">
             <h3>Domácnosti a byty</h3>
             <p>Pravidelný i generální úklid, před nastěhováním, po vystěhování a po rekonstrukci. Respektujeme vaše soukromí.</p>
-            <figure class="mo-pc__visual"><img src="../assets/g/interier.webp" alt="Uklizený světlý obývací prostor domu s dřevěnou podlahou a schodištěm" width="2528" height="1696" data-source="generated"></figure>
+            <figure class="mo-pc__visual"><img src="../assets/g/interier-1200.webp" alt="Uklizený světlý obývací prostor domu s dřevěnou podlahou a schodištěm" width="2528" height="1696" data-source="generated"></figure>
           </li>
           <li class="mo-pc__step">
             <h3>Okna, koberce a čalounění</h3>
             <p>Okna, rámy, žaluzie i sítě proti hmyzu. Čistíme koberce, čalounění a hloubkově podlahy.</p>
-            <figure class="mo-pc__visual"><img src="img/vyloha.webp" alt="Umytá výloha obchodu na náměstí, pod ní stěrka a kbelík" width="2528" height="1696" data-source="generated"></figure>
+            <figure class="mo-pc__visual"><img src="img/vyloha-1200.webp" alt="Umytá výloha obchodu na náměstí, pod ní stěrka a kbelík" width="2528" height="1696" data-source="generated"></figure>
           </li>
         </ol>
       </div>
       <div class="mo-pc__visuals frame"></div>
+    </div>
+  </section>
+
+  <section class="section ground-inverse" id="nabidka" aria-labelledby="nabidka-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="nabidka-h">Úklid firem a domácností</h2>
+        <p>Pravidelně, generálně i jednorázově. Rozsah se liší podle dohody, náš zájem ne.</p>
+      </div>
+      <div class="grid offer">
+        <div class="offer__card span-6">
+          <h3>Firmy a instituce</h3>
+          <dl>
+            <div><dt>Pravidelný úklid</dt><dd>Kanceláře, sklady, společné prostory domů a SVJ.</dd></div>
+            <div><dt>Generální úklid</dt><dd>Hloubkový úklid celé budovy, třeba jednou ročně.</dd></div>
+            <div><dt>Jednorázový úklid</dt><dd>Po stavbě, po havárii nebo před otevřením provozu.</dd></div>
+          </dl>
+          <p class="offer__for">Kanceláře, sklady, SVJ, zdravotnická zařízení, hotely, penziony, eventové prostory a developerské projekty.</p>
+        </div>
+        <div class="offer__card span-6">
+          <h3>Domácnosti</h3>
+          <dl>
+            <div><dt>Pravidelný úklid</dt><dd>Byt nebo dům každý týden nebo podle dohody.</dd></div>
+            <div><dt>Generální úklid</dt><dd>Velký úklid celého domova, třeba na jaře.</dd></div>
+            <div><dt>Jednorázový úklid</dt><dd>Po rekonstrukci, před nastěhováním a po vystěhování.</dd></div>
+          </dl>
+          <p class="offer__for">Byty, rodinné domy, ubytování na AirBNB a vyklízení nemovitostí.</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -172,7 +214,7 @@
       <div class="span-5">
         <div class="section-head">
           <h2 id="proc-h">Proč zákazníci volí LAROBA CLEAN</h2>
-          <p>Úklid nemusíte organizovat ani hlídat. Máte partnera, se kterým se domluvíte.</p>
+          <p>Uklízíme pět let, od kanceláří po svatební areál. Úklid nemusíte organizovat ani hlídat.</p>
         </div>
         <div class="reasons">
           <div><span class="reasons__n">01</span><h3>Vedoucí týmu</h3><p>Každý úklid organizuje a kontroluje vedoucí týmu, ne jen odpracovaný čas.</p></div>
@@ -181,7 +223,7 @@
           <div><span class="reasons__n">04</span><h3>Stejný respekt</h3><p>Malá domácnost u nás má stejnou péči jako velká firma.</p></div>
         </div>
       </div>
-      <div class="frame frame--photo frame--fill span-6 start-7"><img class="frame__img" src="img/hadriky.webp" alt="Složené tyrkysové a šedé mikrovláknové hadříky a rozprašovače na úklidovém vozíku" loading="lazy" data-source="generated"></div>
+      <div class="frame frame--photo frame--fill span-6 start-7"><img class="frame__img" src="img/hadriky-1200.webp" alt="Složené tyrkysové a šedé mikrovláknové hadříky a rozprašovače na úklidovém vozíku" loading="lazy" data-source="generated"></div>
     </div>
   </section>
 
@@ -191,7 +233,7 @@
         <h2 id="rano-h">Uklizeno, než ráno přijdete</h2>
         <p>Uklízíme večer, brzy ráno nebo o víkendu. Vy najdete čisté schodiště, chodby i kanceláře a úklid nikoho neruší.</p>
       </div>
-      <figure class="develop" data-moment="picture-develops"><img src="img/schody.webp" alt="Čisté kamenné schodiště kancelářské budovy s vyleštěným zábradlím v ranním světle" width="2528" height="1696" loading="lazy" data-source="generated"></figure>
+      <figure class="develop" data-moment="picture-develops"><img src="img/schody-1600.webp" srcset="img/schody-1200.webp 1200w, img/schody-1600.webp 1600w" sizes="(max-width: 1023px) 100vw, 1280px" alt="Čisté kamenné schodiště kancelářské budovy s vyleštěným zábradlím v ranním světle" width="2528" height="1696" loading="lazy" data-source="generated"></figure>
     </div>
   </section>
 
@@ -246,7 +288,7 @@
           <p class="form__status" role="status" data-form-status></p>
         </form>
       </div>
-      <div class="frame frame--photo frame--fill span-6 start-7"><img class="frame__img" src="img/schody.webp" alt="Čisté schodiště kancelářské budovy s vyleštěným zábradlím" loading="lazy" data-source="generated"></div>
+      <div class="frame frame--photo frame--fill span-6 start-7"><img class="frame__img" src="img/schody-1200.webp" alt="Čisté schodiště kancelářské budovy s vyleštěným zábradlím" loading="lazy" data-source="generated"></div>
     </div>
   </section>
 </main>
@@ -263,7 +305,7 @@
           <a class="nav__logo logo" href="#top" aria-label="LAROBA CLEAN, na začátek stránky"><img src="../assets/logo/laroba-clean-white.png" alt="LAROBA CLEAN" width="474" height="120"></a>
           <p class="footer__lede">Úklidová divize LAROBA GROUP. Pardubický a Královéhradecký kraj.</p>
         </div>
-        <div class="span-3 start-7 footer__col"><h3>Služby</h3><ul><li><a href="#sluzby">Kanceláře</a></li><li><a href="#sluzby">Haly a sklady</a></li><li><a href="#sluzby">Domácnosti a okna</a></li></ul></div>
+        <div class="span-3 start-7 footer__col"><h3>Služby</h3><ul><li><a href="#sluzby">Kanceláře</a></li><li><a href="#sluzby">Haly a sklady</a></li><li><a href="#nabidka">Domácnosti a okna</a></li></ul></div>
         <div class="span-3 footer__col"><h3>Kontakt</h3><ul><li><a href="tel:+420792330303">792 330 303</a></li><li><a href="#poptavka">Poptávkový formulář</a></li></ul></div>
       </div>
       <div class="footer__legal">
