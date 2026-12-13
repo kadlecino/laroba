@@ -69,7 +69,8 @@
   .div-card ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 0; color: var(--muted); }
   .div-card li { padding: 6px 0; border-top: 1px solid var(--line); }
   .div-card .panel { --p-h: clamp(200px, 15vw, 270px); margin: 0; border-radius: var(--r-lg); overflow: hidden; }
-  .div-card .btn { align-self: flex-start; margin-top: auto; }
+  .div-card .btn { align-self: flex-start; }
+  .div-card .btn-row { margin-top: auto; }
   /* the story statement sits in the middle of its screen, not on top of an empty one */
   #pribeh > .wrap { height: 100%; display: flex; flex-direction: column; justify-content: center; }
   /* values: six short lines beside the photograph */
@@ -140,7 +141,7 @@
       <div class="hero__text span-5">
         <p class="t-kicker">LAROBA GROUP</p>
         <h1 id="hero-h">Tři divize. Jedna filozofie. Společná odpovědnost.</h1>
-        <p class="hero__lead">Vytváříme prostředí, ve kterém se lépe žije, pracuje i&nbsp;podniká. Úklid, stavby a&nbsp;brzy i&nbsp;pronájem od jedné české rodinné firmy.</p>
+        <p class="hero__lead">Vytváříme prostředí, ve kterém se lépe žije, pracuje i&nbsp;podniká.</p><p class="hero__claim">Vaše potřeby. Naše odpovědnost.</p>
         <div class="btn-row"><a class="btn btn--primary" href="#kontakt">Poslat poptávku</a><a class="btn btn--secondary" href="#divize">Naše divize</a></div>
         <p class="hero__facts-row"><span><b>Pardubický</b> a&nbsp;<b>Královéhradecký</b> kraj</span><span>Telefon <b><a href="tel:+420792330303">792 330 303</a></b></span></p>
       </div>
@@ -156,19 +157,19 @@
 
   <section class="section" id="divize" aria-labelledby="divize-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="divize-h">Naše 3 divize</h2><p>Jsme česká rodinná společnost. Propojujeme profesionální úklid, stavebnictví, pronájem a&nbsp;servis. Nechceme jen poskytovat služby. Chceme přinášet funkční řešení, šetřit váš čas a&nbsp;být partnerem, na kterého se dá dlouhodobě spolehnout.</p></div>
+      <div class="section-head"><h2 id="divize-h">Naše 3 divize</h2><p>Jsme česká rodinná společnost propojující profesionální úklidové služby, stavebnictví, pronájem a&nbsp;servis. Naším cílem není pouze poskytovat služby, ale přinášet funkční řešení, šetřit váš čas a&nbsp;být partnerem, na kterého se můžete dlouhodobě spolehnout.</p></div>
       <div class="grid">
         <article class="div-card span-4">
           <img class="div-logo" src="../assets/logo/laroba-clean.png" alt="LAROBA CLEAN" width="474" height="120">
           <p class="div-text">Profesionální úklidové služby pro domácnosti, firmy, komerční i&nbsp;průmyslové prostory.</p>
           <div class="panel"><img class="frame__img" src="../assets/g/clean-hala-1200.webp" alt="Strojně umytá podlaha skladové haly" loading="lazy" data-source="generated"></div>
-          <a class="btn btn--primary" href="../c/">Na web LAROBA CLEAN</a>
+          <div class="btn-row"><a class="btn btn--primary" href="../c/">Na web LAROBA CLEAN</a><a class="btn btn--secondary" href="#kontakt" data-divize="CLEAN">Poptat úklid</a></div>
         </article>
         <article class="div-card span-4">
           <img class="div-logo" src="../assets/logo/laroba-build.png" alt="LAROBA BUILD" width="475" height="120">
           <p class="div-text">Od stavebních realizací přes rekonstrukce až po modernizace a&nbsp;technicky náročné projekty.</p>
           <div class="panel"><img class="frame__img" src="../assets/g/hruba-1200.webp" alt="Hrubá stavba rodinného domu z cihelných bloků s lešením" loading="lazy" data-source="generated"></div>
-          <a class="btn btn--primary" href="../build/">Na web LAROBA BUILD</a>
+          <div class="btn-row"><a class="btn btn--primary" href="../build/">Na web LAROBA BUILD</a><a class="btn btn--secondary" href="#kontakt" data-divize="BUILD">Poptat stavbu</a></div>
         </article>
         <article class="div-card div-card--soon span-4">
           <img class="div-logo" src="../assets/logo/laroba-rent.png" alt="LAROBA RENT" width="470" height="120">
@@ -182,17 +183,17 @@
 
   <section class="section statement ground-inverse" id="pribeh" data-moment="word-highlight" aria-label="Společnost s budoucností">
     <div class="wrap">
-      <p class="t-label">Budujeme společnost s budoucností</p>
-      <p class="mo-wh__text">Jméno LAROBA jsme složili ze jmen našich dětí, Laury a&nbsp;Roberta. Chceme, aby hodnoty firmy přetrvaly do dalších generací. Nechceme růst na úkor kvality. <strong>Chceme růst díky ní.</strong></p>
+      <p class="t-label">Budujeme společnost s&nbsp;budoucností. Jméno LAROBA nese jména našich dětí, Laury a&nbsp;Roberta.</p>
+      <p class="mo-wh__text">LAROBA vznikla s&nbsp;vizí vybudovat silnou a&nbsp;stabilní rodinnou společnost, jejíž hodnoty přetrvají i&nbsp;do dalších generací. Nechceme růst na úkor kvality. <strong>Chceme růst díky ní.</strong></p>
     </div>
   </section>
 
   <section class="section ground-surface" id="lide" aria-labelledby="lide-h">
     <div class="wrap grid grid--top fill people">
       <div class="span-5 stack-5">
-        <div class="section-head"><h2 id="lide-h">Za každou službou stojí lidé</h2><p>Kvalitní společnost nevytváří jen výsledky. Vytvářejí ji lidé, kteří za nimi stojí.</p></div>
-        <div><h3>Naše týmy</h3><p>Budujeme stabilní týmy a&nbsp;podporujeme jejich profesní rozvoj. Pracujeme v&nbsp;prostředí vzájemného respektu, důvěry a&nbsp;odpovědnosti.</p><p>Ke každému klientovi přistupujeme individuálně. Nasloucháme, hledáme řešení a&nbsp;chceme spolupráci, která má dlouhodobý smysl.</p></div>
-        <div><h3>Náš závazek</h3><p>Poctivá práce, férové jednání a&nbsp;neustálé zlepšování napříč všemi divizemi.</p></div>
+        <div class="section-head"><h2 id="lide-h">Za každou službou stojí lidé</h2><p>Věříme, že kvalitní společnost nevytváří pouze její výsledky, ale především lidé, kteří za nimi stojí.</p></div>
+        <div><h3>Naše týmy</h3><p>Budujeme stabilní týmy, podporujeme jejich profesní rozvoj a&nbsp;vytváříme prostředí založené na vzájemném respektu, důvěře a&nbsp;odpovědnosti.</p><p>Ke každému klientovi přistupujeme individuálně. Nasloucháme, hledáme řešení a&nbsp;usilujeme o&nbsp;spolupráci, která má dlouhodobý smysl.</p></div>
+        <div><h3>Náš závazek</h3><p>Naším závazkem je poctivá práce, férové jednání a&nbsp;neustálé zlepšování napříč všemi našimi divizemi.</p></div>
       </div>
       <div class="frame frame--photo frame--fill span-6 start-7"><img class="frame__img" src="../assets/g/uniformy-1200.webp" alt="Antracitové pracovní uniformy na věšácích a pracovní boty pod nimi" loading="lazy" data-source="generated"></div>
     </div>
@@ -204,7 +205,7 @@
       <div class="grid values">
         <div class="span-4"><h3>Kvalita a&nbsp;odpovědnost</h3><p>Za práci ručí konkrétní člověk a&nbsp;vedení se osobně zapojuje.</p></div>
         <div class="span-4"><h3>Individuální přístup</h3><p>Malá domácnost má stejný nárok na péči jako velká firma.</p></div>
-        <div class="span-4"><h3>Férové jednání</h3><p>Transparentní ceny a&nbsp;otevřená komunikace bez výmluv.</p></div>
+        <div class="span-4"><h3>Férové a&nbsp;transparentní jednání</h3><p>Transparentní ceny a&nbsp;otevřená komunikace bez výmluv.</p></div>
         <div class="span-6"><h3>Respekt k&nbsp;lidem</h3><p>Vážíme si zákazníků i&nbsp;lidí, kteří pro nás pracují.</p></div>
         <div class="span-6"><h3>Dlouhodobá partnerství</h3><p>Dlouhodobá spolupráce má pro nás větší hodnotu než jednorázová zakázka.</p></div>
       </div>
@@ -216,8 +217,8 @@
     <div class="wrap grid grid--top">
       <div class="span-5 stack-5">
         <div class="section-head">
-          <h2 id="kontakt-h">Společně najdeme řešení</h2>
-          <p>Hledáte partnera pro pravidelnou spolupráci, potřebujete vyřešit konkrétní projekt nebo využít některou z&nbsp;našich služeb? Jsme tu pro vás. Vyplnění zabere minutu.</p>
+          <h2 id="kontakt-h">Napište nám, s&nbsp;čím pomoct</h2>
+          <p>Ať už hledáte spolehlivého partnera pro pravidelnou spolupráci, potřebujete vyřešit konkrétní projekt nebo využít některou z&nbsp;našich služeb, jsme tu pro vás. Vyplnění zabere minutu.</p>
           <p>Nebo volejte <a class="link" href="tel:+420792330303">792 330 303</a>.</p>
         </div>
         <div class="frame frame--photo" style="height:300px"><img class="frame__img" src="../assets/g/dlazba-1200.webp" alt="Čerstvě položená velkoformátová dlažba s klínky ve spárách" loading="lazy" data-source="generated"></div>
@@ -280,7 +281,7 @@
 <footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
   <div class="wrap">
     <div class="closing__cta close--type">
-      <div class="section-head"><h2 id="close-h">Vaše potřeby. Naše odpovědnost.</h2><p class="t-lead">LAROBA GROUP, partner pro každodenní potřeby i&nbsp;velké projekty.</p></div>
+      <div class="section-head"><h2 id="close-h">Společně najdeme řešení</h2><p class="t-lead">LAROBA GROUP – partner pro každodenní potřeby i&nbsp;velké projekty.</p></div>
       <a class="btn btn--primary btn--xl" href="#kontakt">Poslat poptávku</a>
     </div>
     <div class="closing__links">

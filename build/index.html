@@ -89,10 +89,13 @@
   .why { list-style: none; margin: 0; padding: 0; display: grid; }
   .why li { position: relative; padding: 14px 0 14px 40px; border-top: 1px solid var(--line); font-size: 18px; font-weight: 500; }
   .why li::before { content: ""; position: absolute; left: 0; top: 14px; width: 26px; height: 26px; background: #0b4a4f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat; }
-  .why__img, .form__img { height: clamp(220px, 22vw, 340px); }
+  .why__img { height: clamp(220px, 22vw, 340px); }
+  .form__img { height: clamp(160px, 14vw, 220px); }
   #partneri .frame--fill { height: 100%; min-height: 460px; }
   .qform { border-radius: 0; } .q-card { border-radius: 0; }
   @media (max-width: 1023px) { .form__img { display: none; } .why li { font-size: 16px; } #partneri .frame--fill { min-height: 260px; } }
+  .why li.why__cta { padding-left: 0; border-top: 0; padding-top: var(--s-4); } .why li.why__cta::before { display: none; }
+  .mo-pc__intro { margin: var(--s-3) 0 var(--s-4); color: var(--muted); max-width: 44ch; }
 </style>
 <link rel="stylesheet" href="../assets/laroba/form.css">
 </head>
@@ -128,7 +131,7 @@
     <div class="wrap"><div class="hero-text">
       <div class="hero__text">
         <h1 id="hero-h">Stavíme na zkušenostech</h1>
-        <p class="hero__lead"><b>Hrubé stavby, střechy, rekonstrukce a&nbsp;fasády.</b> Řemeslná preciznost, technická odbornost a&nbsp;odpovědná realizace. Stavíme pro stavební firmy, developery, investory, firmy i&nbsp;soukromé klienty.</p>
+        <p class="hero__lead"><b>Hrubé stavby, střechy, rekonstrukce a&nbsp;fasády.</b> Řemeslná preciznost. Technická odbornost. Odpovědná realizace. Zajišťujeme stavební, rekonstrukční a&nbsp;modernizační práce pro stavební společnosti, developery, investory, firmy i&nbsp;soukromé klienty.</p>
         <div class="btn-row"><a class="btn btn--primary" href="#poptavka">Poptat stavbu</a><a class="btn btn--secondary" href="#prace">Co stavíme</a></div>
       </div>
       <dl class="hero__facts">
@@ -145,25 +148,26 @@
     <div class="wrap mo-pc__grid">
       <div class="mo-pc__text">
         <h2 id="prace-h">Komplexní řešení stavebních prací</h2>
+        <p class="mo-pc__intro">Rozsah prací, postupy i&nbsp;organizaci přizpůsobujeme požadavkům investora, projektové dokumentaci a&nbsp;podmínkám stavby.</p>
         <ol class="mo-pc__steps">
           <li class="mo-pc__step">
             <h3>Hrubé stavby a developerské projekty</h3>
-            <p>Hrubé stavby rodinných domů, bytových objektů a developerských projektů. Pro investory, developery i stavební firmy po etapách.</p>
+            <p>Realizace hrubých staveb rodinných domů, bytových objektů a&nbsp;developerských projektů. Spolupracujeme s&nbsp;investory, developery i&nbsp;stavebními společnostmi na jednotlivých stavebních etapách.</p>
             <figure class="mo-pc__visual"><img src="../assets/g/zdivo-1200.webp" alt="Zdivo z cihelných bloků s bedněním věnce, vodováhou a zednickou lžící" width="2528" height="1696" data-source="generated"></figure>
           </li>
           <li class="mo-pc__step">
             <h3>Střechy a střešní konstrukce</h3>
-            <p>Nové střechy, rekonstrukce krovů i technicky náročné projekty. Precizní detaily a dlouhá životnost.</p>
+            <p>Nové střechy, rekonstrukce stávajících střešních konstrukcí i&nbsp;technicky náročnější projekty. Zakládáme si na precizním provedení detailů, funkčnosti a&nbsp;dlouhodobé odolnosti.</p>
             <figure class="mo-pc__visual"><img src="../assets/g/strecha-1200.webp" alt="Rozpracovaná střecha s laťováním a antracitovými taškami" width="2528" height="1696" data-source="generated"></figure>
           </li>
           <li class="mo-pc__step">
-            <h3>Rekonstrukce a modernizace</h3>
-            <p>Celkové i dílčí rekonstrukce domů, bytů, komerčních a provozních prostor podle dnešních nároků na komfort.</p>
+            <h3>Rekonstrukce a&nbsp;modernizace objektů</h3>
+            <p>Komplexní i&nbsp;dílčí rekonstrukce rodinných domů, bytových, komerčních a&nbsp;provozních prostor. Přizpůsobíme stávající objekty dnešním nárokům na funkčnost, komfort a&nbsp;efektivní využití.</p>
             <figure class="mo-pc__visual"><img src="../assets/g/interier-1200.webp" alt="Dokončený interiér rekonstruovaného domu se světlou dřevěnou podlahou a schodištěm" width="2528" height="1696" data-source="generated"></figure>
           </li>
           <li class="mo-pc__step">
             <h3>Zateplování a fasády</h3>
-            <p>Zateplovací systémy, rekonstrukce fasád a nové nátěry. Správný postup, úspora energie a hezký dům.</p>
+            <p>Zateplovací systémy, rekonstrukce fasád a&nbsp;obnova fasádních nátěrů. Důraz klademe na správné technologické provedení, energetickou efektivitu a&nbsp;estetickou hodnotu objektu.</p>
             <figure class="mo-pc__visual"><img src="../assets/g/fasada-1200.webp" alt="Zateplení fasády rodinného domu polystyrenovými deskami, část už s omítkou" width="2528" height="1696" data-source="generated"></figure>
           </li>
         </ol>
@@ -176,12 +180,12 @@
     <div class="wrap">
       <div class="section-head">
         <h2 id="dalsi-h">Další stavební práce</h2>
-        <p>Rozsah, postupy i&nbsp;organizaci přizpůsobíme projektové dokumentaci, investorovi a&nbsp;podmínkám stavby. K&nbsp;investici klienta přistupujeme s&nbsp;respektem.</p>
+        <p>Kvalitní stavba není jen otázkou vzhledu, ale především správného technického provedení, funkčnosti a&nbsp;dlouhé životnosti. Naším cílem je být stavebním partnerem, na jehož práci lze skutečně stavět.</p>
       </div>
       <div class="grid svcs">
-        <article class="svc span-4"><div class="svc__img"><img src="../assets/g/dispozice-1200.webp" alt="Nový průraz v cihelné zdi s ocelovým překladem a sádrokartonová příčka" loading="lazy" data-source="generated"></div><h3>Dispoziční změny a stavební úpravy</h3><p>Úpravy dispozic domů, komerčních objektů, skladů a provozů. Funkční řešení pro dnešek i budoucnost.</p></article>
-        <article class="svc span-4"><div class="svc__img"><img src="../assets/g/beton-1200.webp" alt="Čerstvě betonovaná deska vedle armovací sítě v bednění" loading="lazy" data-source="generated"></div><h3>Betonářské a železobetonářské práce</h3><p>Betonáž a armování se zkušeností z dopravních a vodohospodářských staveb.</p></article>
-        <article class="svc span-4"><div class="svc__img"><img src="../assets/g/dlazba-1200.webp" alt="Čerstvě položená velkoformátová dlažba s klínky ve spárách" loading="lazy" data-source="generated"></div><h3>Dokončovací stavební práce</h3><p>Vnitřní a venkovní dlažby a obklady. Hlídáme podklad, postup i životnost materiálu.</p></article>
+        <article class="svc span-4"><div class="svc__img"><img src="../assets/g/dispozice-1200.webp" alt="Nový průraz v cihelné zdi s ocelovým překladem a sádrokartonová příčka" loading="lazy" data-source="generated"></div><h3>Dispoziční změny a stavební úpravy</h3><p>Úpravy vnitřních dispozic rodinných domů, komerčních objektů, skladových a&nbsp;provozních prostor. Hledáme funkční řešení pro současné i&nbsp;budoucí potřeby.</p></article>
+        <article class="svc span-4"><div class="svc__img"><img src="../assets/g/beton-1200.webp" alt="Čerstvě betonovaná deska vedle armovací sítě v bednění" loading="lazy" data-source="generated"></div><h3>Betonářské a železobetonářské práce</h3><p>Betonářské a&nbsp;armovací práce se zkušenostmi z&nbsp;technicky náročných projektů, včetně dopravních a&nbsp;vodohospodářských staveb.</p></article>
+        <article class="svc span-4"><div class="svc__img"><img src="../assets/g/dlazba-1200.webp" alt="Čerstvě položená velkoformátová dlažba s klínky ve spárách" loading="lazy" data-source="generated"></div><h3>Dokončovací stavební práce</h3><p>Vnitřní a&nbsp;venkovní dlažby, obklady a&nbsp;další dokončovací práce. Hlídáme vzhled, kvalitu podkladů, technologické provedení i&nbsp;životnost materiálů.</p></article>
       </div>
     </div>
   </section>
@@ -191,14 +195,14 @@
       <div class="span-5">
         <div class="section-head">
           <h2 id="zkusenosti-h">Zkušenosti, na kterých stavíme</h2>
-          <p>Vycházíme z&nbsp;dlouholeté praxe v&nbsp;pozemním i&nbsp;inženýrském stavitelství. Díky tomu vidíme technické souvislosti a&nbsp;najdeme řešení i&nbsp;v&nbsp;nestandardní situaci.</p>
+          <p>Naše zázemí vychází z&nbsp;dlouholeté praxe v&nbsp;pozemním i&nbsp;inženýrském stavitelství. Různorodé zkušenosti nám umožňují vnímat technické návaznosti a&nbsp;hledat řešení i&nbsp;v&nbsp;nestandardních situacích.</p>
         </div>
         <ul class="portfolio">
           <li>7 let výstavby dálničních mostů</li><li>Armování na vodohospodářských stavbách</li>
           <li>Hrubé stavby developerských projektů</li><li>Desítky realizovaných střech</li>
-          <li>Rekonstrukce rodinných domů</li><li>Zateplení a obnova fasád</li>
+          <li>Rekonstrukce a modernizace domů</li><li>Zateplování a obnova fasád</li>
         </ul>
-        <p class="quote">Kvalita stavby začíná tam, kam po dokončení už není vidět.</p>
+        <p class="quote">Kvalita stavby začíná tam, kam po jejím dokončení již není vidět.</p>
       </div>
       <figure class="develop span-6 start-7" data-moment="picture-develops"><img src="../assets/g/most-1200.webp" alt="Armatura a bednění pilířů dálničního mostu, v pozadí jeřáb" width="2528" height="1696" loading="lazy" data-source="generated"></figure>
     </div>
@@ -209,20 +213,21 @@
       <div class="span-5 stack-5">
         <div class="section-head">
           <h2 id="kvalita-h">Proč spolupracovat s&nbsp;LAROBA BUILD?</h2>
-          <p>Ve stavebnictví rozhodují detaily. Komplikace nejsou důvod k&nbsp;výmluvám, ale k&nbsp;odbornému posouzení a&nbsp;řešení. Chceme odvést práci, za kterou si dlouhodobě stojíme.</p>
+          <p><b>Kvalita není pouze otázkou výsledku.</b> Ve stavebnictví rozhodují detaily, správné postupy a&nbsp;odpovědnost za každou etapu. Komplikace nejsou důvodem k&nbsp;výmluvám, ale k&nbsp;odbornému posouzení a&nbsp;řešení. Chceme odvést práci, za kterou si můžeme dlouhodobě stát.</p>
         </div>
         <div class="frame frame--photo why__img"><img class="frame__img" src="../assets/g/plany-1200.webp" alt="Stavební plány, bílá helma a skládací metr na stole na stavbě" loading="lazy" data-source="generated"></div>
       </div>
       <ul class="why span-6 start-7">
-        <li>Dlouholetá praxe ve stavebnictví</li>
-        <li>Zkušenosti s technicky náročnými stavbami</li>
+        <li>Dlouholeté praktické zkušenosti ve stavebnictví</li>
+        <li>Zkušenosti s technicky náročnými realizacemi</li>
         <li>Individuální přístup ke každému projektu</li>
         <li>Správné technologické postupy</li>
         <li>Řemeslná preciznost a odpovědnost</li>
         <li>Respekt k investici a požadavkům klienta</li>
         <li>Transparentní cenové podmínky</li>
-        <li>Otevřená komunikace během stavby</li>
-        <li>Dlouhodobá spolupráce s firmami a developery</li>
+        <li>Otevřená komunikace v průběhu realizace</li>
+        <li>Možnost dlouhodobé spolupráce se stavebními společnostmi a developery</li>
+      <li class="why__cta"><a class="btn btn--primary" href="#poptavka">Poptat stavbu nezávazně</a></li>
       </ul>
     </div>
   </section>
@@ -231,8 +236,8 @@
     <div class="wrap grid grid--top fill">
       <div class="span-5">
         <div class="section-head">
-          <h2 id="partneri-h">Partnerství pro stavební firmy a&nbsp;developery</h2>
-          <p>Rozumíme koordinaci profesí, návaznosti etap a&nbsp;důležitosti termínů. Dlouhodobé partnerství má pro nás větší hodnotu než jednorázová zakázka.</p>
+          <h2 id="partneri-h">Partnerství pro stavební společnosti a&nbsp;developery</h2>
+          <p>Rozumíme nárokům stavebního trhu, koordinaci profesí, návaznosti etap i&nbsp;důležitosti termínů. Věříme, že dlouhodobé partnerství má větší hodnotu než jednorázová zakázka.</p>
         </div>
         <div class="clients">
           <div>
@@ -240,7 +245,7 @@
             <p>Převezmeme část rozsáhlejšího projektu. Spolupráce stojí na odbornosti, spolehlivosti a&nbsp;respektu.</p>
           </div>
           <div>
-            <h3>Od stavby až po předání</h3>
+            <h3>Od stavební realizace až po předání</h3>
             <p>S&nbsp;divizí <a class="link" href="../c/">LAROBA CLEAN</a> zajistíme i&nbsp;postavební a&nbsp;předávací úklid. Stavbu i&nbsp;přípravu k&nbsp;užívání koordinujete s&nbsp;jednou firmou.</p>
           </div>
         </div>
@@ -254,8 +259,8 @@
       <div class="span-5 stack-5">
         <div class="section-head">
           <h2 id="poptavka-h">Hledáte spolehlivého stavebního partnera?</h2>
-          <p>Developerský projekt, rekonstrukce nebo konkrétní stavební záměr. Vyplňte poptávku a&nbsp;domluvíme nezávaznou konzultaci s&nbsp;naším specialistou. Nebo volejte <a class="link" href="tel:+420792330303">792 330 303</a>.</p>
-          <p class="t-small muted">Hlavně Pardubický a&nbsp;Královéhradecký kraj, větší projekty i&nbsp;jinde v&nbsp;ČR.</p>
+          <p>Připravujete developerský projekt, hledáte dodavatele stavebních prací, plánujete rekonstrukci nebo potřebujete odborné řešení stavebního záměru? Vyplňte poptávku a&nbsp;domluvíme nezávaznou konzultaci s&nbsp;naším specialistou. Nebo volejte <a class="link" href="tel:+420792330303">792 330 303</a>.</p>
+          <p class="t-small muted">Služby poskytujeme především v&nbsp;Pardubickém a&nbsp;Královéhradeckém kraji. Rozsáhlejší projekty po dohodě i&nbsp;v&nbsp;dalších regionech ČR.</p>
         </div>
         <div class="frame frame--photo form__img"><img class="frame__img" src="../assets/g/dum-1200.webp" alt="Dokončený rodinný dům se světlou fasádou a antracitovou střechou" loading="lazy" data-source="generated"></div>
       </div>
@@ -317,7 +322,7 @@
 <footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
   <div class="wrap">
     <div class="closing__cta close--type">
-      <div class="section-head"><h2 id="close-h">Za každou stavbou stojí lidé</h2><p class="t-lead">Vážíme si poctivého řemesla a&nbsp;důvěry klientů. Domluvte si nezávaznou konzultaci.</p></div>
+      <div class="section-head"><h2 id="close-h">Za každou stavbou stojí lidé</h2><p class="t-lead">Vážíme si poctivého řemesla, respektujeme odborné znalosti a&nbsp;podporujeme vzájemnou spolupráci. Budujeme společnost, jejíž hodnoty stojí na kvalitě práce a&nbsp;důvěře klientů.</p></div>
       <a class="btn btn--primary btn--xl" href="#poptavka">Poptat stavbu</a>
     </div>
     <div class="closing__links">

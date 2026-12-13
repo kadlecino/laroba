@@ -93,8 +93,9 @@
   #proc .reasons h3 { font-size: 20px; }
   #proc .reasons__n { width: 30px; height: 30px; margin-bottom: var(--s-2); }
   .svc h3 { font-size: 21px; margin-top: var(--s-4); }
-  .svc p { margin-top: var(--s-2); color: #d4dadb; font-size: 16px; }
-  .svc__img { border-radius: var(--r-lg); overflow: hidden; height: clamp(150px, 10.5vw, 180px); }
+  .svc p { margin-top: var(--s-2); color: #d4dadb; font-size: 15px; line-height: 1.5; }
+  .svc h3 { font-size: 19px !important; }
+  .svc__img { border-radius: var(--r-lg); overflow: hidden; height: clamp(120px, 8.5vw, 150px); }
   @media (max-width: 639px) { .svc__img { height: 150px; } .svcs { row-gap: var(--s-5); } }
   .svc__img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
   .svc:hover .svc__img img { transform: scale(1.03); }
@@ -102,8 +103,11 @@
   .why { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
   .why li { position: relative; padding: 14px 0 14px 40px; border-top: 1px solid var(--line); font-size: 18px; font-weight: 500; }
   .why li::before { content: ""; position: absolute; left: 0; top: 14px; width: 26px; height: 26px; border-radius: 50%; background: #e3f0f0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23075f63' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat; }
-  .why__img, .form__img { height: clamp(220px, 22vw, 340px); }
+  .why__img { height: clamp(220px, 22vw, 340px); }
+  .form__img { height: clamp(160px, 14vw, 220px); }
   @media (max-width: 1023px) { .form__img { display: none; } .why li { font-size: 16px; } }
+  .why li.why__cta { padding-left: 0; border-top: 0; padding-top: var(--s-4); } .why li.why__cta::before { display: none; }
+  .mo-pc__intro { margin: var(--s-3) 0 var(--s-4); color: var(--muted); max-width: 44ch; }
 </style>
 <link rel="stylesheet" href="../assets/laroba/form.css">
 </head>
@@ -160,7 +164,7 @@
       <div class="grid hero__top">
         <h1 id="hero-h" class="span-7">Čistota, která má svůj standard</h1>
         <div class="span-4 start-9 hero__side">
-          <p class="hero__lead"><b>Profesionální úklidové služby. Řízená kvalita. Spolehlivé partnerství.</b> Uklízíme firmy, instituce, průmyslové objekty i&nbsp;domácnosti v&nbsp;Pardubickém a&nbsp;Královéhradeckém kraji.</p>
+          <p class="hero__lead"><b>Profesionální úklidové služby. Řízená kvalita. Spolehlivé partnerství.</b> Zajišťujeme komplexní úklidové služby pro firmy, instituce, komerční a&nbsp;průmyslové objekty i&nbsp;soukromé klienty.</p>
           <div class="btn-row"><a class="btn btn--primary" href="#poptavka">Poptat úklid</a><a class="btn btn--secondary" href="#sluzby">Naše služby</a></div>
         </div>
       </div>
@@ -173,25 +177,26 @@
     <div class="wrap mo-pc__grid">
       <div class="mo-pc__text">
         <h2 id="sluzby-h">Komplexní řešení úklidových služeb</h2>
+        <p class="mo-pc__intro">Rozsah, personální zajištění, četnost i&nbsp;postupy nastavujeme individuálně podle prostor, provozu a&nbsp;vašich potřeb.</p>
         <ol class="mo-pc__steps">
           <li class="mo-pc__step">
-            <h3>Administrativní a komerční prostory</h3>
-            <p>Kanceláře, administrativní budovy, obchody, showroomy a provozovny. Čisté a reprezentativní prostředí pro zaměstnance, partnery i zákazníky.</p>
+            <h3>Úklid administrativních a&nbsp;komerčních prostor</h3>
+            <p>Pravidelná komplexní péče o&nbsp;kanceláře, administrativní budovy, obchodní prostory, showroomy a&nbsp;provozovny. Zajišťujeme čisté, hygienické a&nbsp;reprezentativní prostředí pro vaše zaměstnance, obchodní partnery i&nbsp;zákazníky.</p>
             <figure class="mo-pc__visual"><img src="img/porada-1200.webp" alt="Utřený bílý stůl, šedý hadřík, rozprašovač a notebook u okna" width="2528" height="1696" data-source="generated"></figure>
           </li>
           <li class="mo-pc__step">
-            <h3>Průmyslové a skladové prostory</h3>
-            <p>Sklady, provozní prostory a sociální zázemí. Úklid přizpůsobíme režimu provozu, podlahy myjeme strojem.</p>
+            <h3>Úklid průmyslových a&nbsp;skladových prostor</h3>
+            <p>Úklid skladových objektů, provozních prostor, sociálního zázemí a&nbsp;dalších prostor s&nbsp;vyššími nároky na údržbu. Organizaci služeb přizpůsobujeme charakteru a&nbsp;režimu vašeho provozu.</p>
             <figure class="mo-pc__visual"><img src="img/stroj-1200.webp" alt="Strojně umytá podlaha skladové haly se žlutými čarami a mycím strojem" width="2528" height="1696" data-source="generated"></figure>
           </li>
           <li class="mo-pc__step">
-            <h3>Zdravotnická a školská zařízení</h3>
-            <p>Prostory se zvýšenými nároky na hygienu. Dodržujeme postupy a hygienické standardy daného zařízení.</p>
+            <h3>Úklid zdravotnických a&nbsp;školských zařízení</h3>
+            <p>Systematická péče o&nbsp;prostory se zvýšenými požadavky na čistotu a&nbsp;hygienu. Důraz klademe na dodržování stanovených pracovních postupů a&nbsp;hygienických standardů konkrétního zařízení.</p>
             <figure class="mo-pc__visual"><img src="../assets/g/klinika-1200.webp" alt="Čistá chodba zdravotnického zařízení s lesklou podlahou a čekacími židlemi" width="2528" height="1696" data-source="generated"></figure>
           </li>
           <li class="mo-pc__step">
-            <h3>Bytové domy a společné prostory</h3>
-            <p>Pravidelná údržba vchodů, schodišť a chodeb. Dlouhodobě spolupracujeme se SVJ, družstvy i správci nemovitostí.</p>
+            <h3>Úklid bytových domů a&nbsp;společných prostor</h3>
+            <p>Pravidelná údržba společných prostor bytových a&nbsp;administrativních objektů. Nabízíme dlouhodobou spolupráci společenstvím vlastníků jednotek, bytovým družstvům, správcům nemovitostí i&nbsp;jejich majitelům.</p>
             <figure class="mo-pc__visual"><img src="../assets/g/vchod-1200.webp" alt="Čistý vstup bytového domu s poštovními schránkami a schodištěm" width="2528" height="1696" data-source="generated"></figure>
           </li>
         </ol>
@@ -204,14 +209,14 @@
     <div class="wrap">
       <div class="section-head">
         <h2 id="nabidka-h">Další úklidové služby</h2>
-        <p>Rozsah, četnost i&nbsp;postupy nastavíme podle vašich prostor a&nbsp;provozu. Přebíráme odpovědnost za organizaci, provedení i&nbsp;kontrolu kvality.</p>
+        <p>Nabízíme více než samotný úklid. Přebíráme odpovědnost za organizaci služeb, jejich realizaci a&nbsp;kontrolu kvality, abyste se mohli soustředit na vlastní podnikání.</p>
       </div>
       <div class="grid svcs">
-        <article class="svc span-4"><div class="svc__img"><img src="../assets/g/novostavba-1200.webp" alt="Nový prázdný byt po úklidu se složenou ochrannou fólií a kbelíkem" loading="lazy" data-source="generated"></div><h3>Postavební a předávací úklidy</h3><p>Po stavbě, rekonstrukci a modernizaci. Pro stavební firmy, developery i investory.</p></article>
-        <article class="svc span-4"><div class="svc__img"><img src="../assets/g/svatba-1200.webp" alt="Uklizený svatební sál ve stodole s prostřenými stoly" loading="lazy" data-source="generated"></div><h3>Eventová a ubytovací zařízení</h3><p>Svatební areály, společenské prostory a ubytování. Úklid sladíme s harmonogramem akcí.</p></article>
-        <article class="svc span-4"><div class="svc__img"><img src="../assets/g/koberec-1200.webp" alt="Stroj na tepování koberců s čerstvě vyčištěným pruhem koberce" loading="lazy" data-source="generated"></div><h3>Generální a specializované úklidy</h3><p>Strojové čištění podlah, mytí oken a prosklených ploch, koberce a čalounění.</p></article>
-        <article class="svc span-6"><div class="svc__img"><img src="../assets/g/vyklizeni-1200.webp" alt="Vyklizená místnost se složenými krabicemi a pytli u dveří" loading="lazy" data-source="generated"></div><h3>Vyklízecí práce</h3><p>Komerční objekty, kanceláře, sklady i byty. Odvoz a likvidaci odpadu zajistíme podle dohody.</p></article>
-        <article class="svc span-6"><div class="svc__img"><img src="../assets/g/interier-1200.webp" alt="Uklizený světlý obývací prostor domu s dřevěnou podlahou a schodištěm" loading="lazy" data-source="generated"></div><h3>Úklid domácností</h3><p>Pravidelný, jednorázový i generální úklid domů a bytů. Stejná péče jako u firemních klientů.</p></article>
+        <article class="svc span-4"><div class="svc__img"><img src="../assets/g/novostavba-1200.webp" alt="Nový prázdný byt po úklidu se složenou ochrannou fólií a kbelíkem" loading="lazy" data-source="generated"></div><h3>Postavební a předávací úklidy</h3><p>Komplexní úklidy po stavebních pracích, rekonstrukcích a&nbsp;modernizacích. Spolupracujeme se stavebními společnostmi, developery i&nbsp;investory při přípravě nemovitostí k&nbsp;předání, nastěhování nebo zahájení provozu.</p></article>
+        <article class="svc span-4"><div class="svc__img"><img src="../assets/g/svatba-1200.webp" alt="Uklizený svatební sál ve stodole s prostřenými stoly" loading="lazy" data-source="generated"></div><h3>Úklid eventových a&nbsp;ubytovacích zařízení</h3><p>Profesionální péče o&nbsp;svatební areály, společenské prostory a&nbsp;ubytovací zařízení. Úklidy časově koordinujeme s&nbsp;harmonogramem akcí, obsazeností a&nbsp;provozem.</p></article>
+        <article class="svc span-4"><div class="svc__img"><img src="../assets/g/koberec-1200.webp" alt="Stroj na tepování koberců s čerstvě vyčištěným pruhem koberce" loading="lazy" data-source="generated"></div><h3>Generální a specializované úklidy</h3><p>Jednorázové i&nbsp;plánované úklidy objektů, strojové čištění podlah, mytí oken a&nbsp;prosklených ploch, čištění koberců a&nbsp;čalounění i&nbsp;další specializované práce.</p></article>
+        <article class="svc span-6"><div class="svc__img"><img src="../assets/g/vyklizeni-1200.webp" alt="Vyklizená místnost se složenými krabicemi a pytli u dveří" loading="lazy" data-source="generated"></div><h3>Vyklízecí práce</h3><p>Vyklízení komerčních objektů, kanceláří, skladů, bytových i&nbsp;nebytových prostor včetně odvozu a&nbsp;likvidace odpadu dle individuální dohody.</p></article>
+        <article class="svc span-6"><div class="svc__img"><img src="../assets/g/interier-1200.webp" alt="Uklizený světlý obývací prostor domu s dřevěnou podlahou a schodištěm" loading="lazy" data-source="generated"></div><h3>Úklid domácností</h3><p>Pravidelné, jednorázové i&nbsp;generální úklidy rodinných domů a&nbsp;bytů. Soukromým klientům poskytujeme stejnou úroveň profesionality, pečlivosti a&nbsp;odpovědnosti jako firemním partnerům.</p></article>
       </div>
     </div>
   </section>
@@ -221,12 +226,12 @@
       <div class="span-5">
         <div class="section-head">
           <h2 id="proc-h">Kvalitu neslibujeme. Systematicky ji kontrolujeme.</h2>
-          <p>Kvalita je umět sjednaný standard dlouhodobě udržet.</p>
+          <p>Skutečná kvalita spočívá ve schopnosti dlouhodobě udržovat sjednaný standard. Stojí na řízené organizaci práce, jasné odpovědnosti a&nbsp;pravidelné kontrole.</p>
         </div>
         <div class="reasons">
-          <div><span class="reasons__n">01</span><h3>Team leader u každého týmu</h3><p>Dohlíží na organizaci práce, postupy a&nbsp;výsledek. Do kontroly se zapojuje i&nbsp;vedení firmy.</p></div>
-          <div><span class="reasons__n">02</span><h3>Nemusíte nic organizovat</h3><p>Pracovníky ani provozní záležitosti nemusíte řešit každý den. To je naše práce.</p></div>
-          <div><span class="reasons__n">03</span><h3>Odpovědnost neseme my</h3><p>Případné nedostatky řešíme otevřeně a&nbsp;rychle napravíme. Za službu odpovídá naše firma, ne klient.</p></div>
+          <div><span class="reasons__n">01</span><h3>Team leader u&nbsp;každého týmu</h3><p>Dohlíží na organizaci práce, dodržování postupů a&nbsp;kvalitu služby. Do kontroly je aktivně zapojeno i&nbsp;vedení společnosti.</p></div>
+          <div><span class="reasons__n">02</span><h3>Nemusíte nic organizovat</h3><p>Nepřebíráte každodenní odpovědnost za úklidové pracovníky ani provozní záležitosti.</p></div>
+          <div><span class="reasons__n">03</span><h3>Odpovědnost neseme my</h3><p>Nedostatky řešíme otevřeně, aktivně a&nbsp;s&nbsp;důrazem na nápravu. Odpovědnost za službu nese naše společnost, nikoliv klient.</p></div>
         </div>
       </div>
       <div class="frame frame--photo frame--fill span-6 start-7"><img class="frame__img" src="img/hadriky-1200.webp" alt="Složené tyrkysové a šedé mikrovláknové hadříky a rozprašovače na úklidovém vozíku" loading="lazy" data-source="generated"></div>
@@ -237,7 +242,7 @@
     <div class="wrap">
       <div class="section-head">
         <h2 id="rano-h">Partnerství postavené na důvěře</h2>
-        <p>Nechceme být jen dalším dodavatelem. Chceme rozumět vašemu provozu a&nbsp;hledat řešení. Spolupráci průběžně vyhodnocujeme a&nbsp;přizpůsobujeme. Dlouhodobá spokojenost je pro nás víc než jednorázový obchod.</p>
+        <p>Nechceme být jen dalším dodavatelem. Chceme být partnerem, který rozumí potřebám vašeho provozu a&nbsp;aktivně hledá řešení. Ke spolupráci přistupujeme flexibilně, zakládáme si na otevřené komunikaci a&nbsp;férovém jednání. Dlouhodobá spokojenost klienta je pro nás důležitější než jednorázový obchodní úspěch.</p>
       </div>
       <figure class="develop" data-moment="picture-develops"><img src="img/schody-1600.webp" srcset="img/schody-1200.webp 1200w, img/schody-1600.webp 1600w" sizes="(max-width: 1023px) 100vw, 1280px" alt="Čisté kamenné schodiště kancelářské budovy s vyleštěným zábradlím v ranním světle" width="2528" height="1696" loading="lazy" data-source="generated"></figure>
     </div>
@@ -248,20 +253,21 @@
       <div class="span-5 stack-5">
         <div class="section-head">
           <h2 id="otazky-h">Proč spolupracovat s&nbsp;LAROBA CLEAN?</h2>
-          <p>Za kvalitou stojí lidé. Budujeme organizované týmy a&nbsp;vedeme je k&nbsp;samostatnosti, pečlivosti a&nbsp;odpovědnosti.</p>
+          <p><b>Za kvalitou stojí lidé.</b> Budujeme organizované týmy a&nbsp;vedeme je k&nbsp;samostatnosti, pečlivosti a&nbsp;odpovědnosti. Respekt k&nbsp;lidem a&nbsp;kvalitní vedení se přímo promítají do úrovně služeb.</p>
         </div>
         <div class="frame frame--photo why__img"><img class="frame__img" src="img/chodba-1200.webp" alt="Čerstvě vytřená chodba kancelářské budovy s mopem u zdi" loading="lazy" data-source="generated"></div>
       </div>
       <ul class="why span-6 start-7">
-        <li>Komplexní zajištění a organizace úklidu</li>
-        <li>Spolupráce nastavená podle vašeho provozu</li>
-        <li>Systematická kontrola kvality</li>
-        <li>Koordinace pracovníků a personální záležitosti</li>
-        <li>Flexibilita při změnách provozu</li>
+        <li>Komplexní zajištění a organizace úklidových služeb</li>
+        <li>Individuální nastavení spolupráce podle potřeb vašeho provozu</li>
+        <li>Systematická kontrola kvality a jasně definovaná odpovědnost</li>
+        <li>Koordinace pracovníků a řešení personálních záležitostí</li>
+        <li>Flexibilita při změnách provozních požadavků</li>
         <li>Profesionální vybavení a úklidová chemie</li>
         <li>Transparentní cenové podmínky</li>
         <li>Přímá komunikace s odpovědnou osobou</li>
-        <li>Stabilní a dlouhodobá partnerství</li>
+        <li>Důraz na stabilní a dlouhodobá obchodní partnerství</li>
+      <li class="why__cta"><a class="btn btn--primary" href="#poptavka">Poptat úklid nezávazně</a></li>
       </ul>
     </div>
   </section>
@@ -271,8 +277,8 @@
       <div class="span-5 stack-5">
         <div class="section-head">
           <h2 id="poptavka-h">Hledáte spolehlivého partnera pro úklid?</h2>
-          <p>Nový dodavatel, velký projekt nebo lepší systém úklidu. Vyplňte poptávku a&nbsp;domluvíme nezávaznou návštěvu našeho specialisty. Nebo volejte <a class="link" href="tel:+420792330303">792 330 303</a>.</p>
-          <p class="t-small muted">Uklízíme hlavně v&nbsp;Pardubickém a&nbsp;Královéhradeckém kraji. Větší projekty i&nbsp;jinde v&nbsp;ČR po dohodě.</p>
+          <p>Hledáte nového dodavatele pravidelného úklidu, plánujete rozsáhlý projekt nebo chcete zlepšit stávající systém úklidu? Vyplňte poptávku a&nbsp;domluvíme nezávaznou návštěvu našeho specialisty. Nebo volejte <a class="link" href="tel:+420792330303">792 330 303</a>.</p>
+          <p class="t-small muted">Služby poskytujeme především v&nbsp;Pardubickém a&nbsp;Královéhradeckém kraji. Rozsáhlejší projekty a&nbsp;dlouhodobé spolupráce po dohodě i&nbsp;v&nbsp;dalších regionech ČR.</p>
         </div>
         <div class="frame frame--photo form__img"><img class="frame__img" src="../assets/g/clean-okna-1200.webp" alt="Umytá okna kanceláře" loading="lazy" data-source="generated"></div>
       </div>
