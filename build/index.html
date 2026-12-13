@@ -57,7 +57,7 @@
   /* who we build for: two blocks with a short list each */
   main > section.hero--photo { height: clamp(520px, 72svh, 680px); min-height: 0; }
   @media (max-width: 1023px) { main > section.hero--photo { height: auto; } }
-  .hero--photo h1 { font-size: clamp(34px, 3.3vw, 50px); overflow-wrap: normal; word-break: normal; hyphens: manual; }
+  .hero--photo h1 { font-size: clamp(40px, 4.4vw, 68px); overflow-wrap: normal; word-break: normal; hyphens: manual; }
   @media (max-width: 639px) { .hero__facts > div:nth-child(n+3) { display: none; } }
   .clients { display: grid; gap: var(--s-6); margin-top: var(--s-6); }
   .clients h3 { font-size: 22px; }
@@ -75,10 +75,26 @@
   @media (max-width: 639px) { .portfolio { grid-template-columns: 1fr; } }
   /* the enquiry form on a white panel */
   #poptavka .form { background: #fff; padding: var(--s-5); gap: var(--s-4); }
-  #poptavka .form .field:has(textarea) { grid-column: 1 / -1; }
-  #poptavka .form textarea { min-height: 72px; }
   #poptavka .form .btn-row, #poptavka .form .btn-row .btn { width: 100%; justify-content: center; }
+  /* more work: three photo cards */
+  .svcs { margin-top: var(--s-6); row-gap: var(--s-5); }
+  .svc h3 { font-size: 21px; margin-top: var(--s-4); }
+  .svc p { margin-top: var(--s-2); color: var(--muted); }
+  .svc__img { overflow: hidden; height: clamp(200px, 19vw, 300px); }
+  .svc__img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+  .svc:hover .svc__img img { transform: scale(1.03); }
+  #dalsi > .wrap { height: 100%; display: flex; flex-direction: column; justify-content: center; }
+  .quote { margin-top: var(--s-6); font-size: 22px; font-weight: 600; line-height: 1.3; border-top: 3px solid #2fd0d7; padding-top: var(--s-4); max-width: 26ch; }
+  .ground-inverse .link { color: #5fe0e6; }
+  .why { list-style: none; margin: 0; padding: 0; display: grid; }
+  .why li { position: relative; padding: 14px 0 14px 40px; border-top: 1px solid var(--line); font-size: 18px; font-weight: 500; }
+  .why li::before { content: ""; position: absolute; left: 0; top: 14px; width: 26px; height: 26px; background: #0b4a4f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat; }
+  .why__img, .form__img { height: clamp(220px, 22vw, 340px); }
+  #partneri .frame--fill { height: 100%; min-height: 460px; }
+  .qform { border-radius: 0; } .q-card { border-radius: 0; }
+  @media (max-width: 1023px) { .form__img { display: none; } .why li { font-size: 16px; } #partneri .frame--fill { min-height: 260px; } }
 </style>
+<link rel="stylesheet" href="../assets/laroba/form.css">
 </head>
 <body>
 <!-- type: service (LAROBA BUILD, a division page under laroba-group.cz)
@@ -93,7 +109,7 @@
     <a class="nav__logo logo" href="#top" aria-label="LAROBA BUILD, na začátek stránky"><img src="../assets/logo/laroba-build.png" alt="LAROBA BUILD" width="475" height="120"></a>
     <nav class="nav__links" aria-label="Hlavní">
       <div class="nav__item"><a class="nav__link" href="#prace">Co stavíme</a></div>
-      <div class="nav__item"><a class="nav__link" href="#pro-koho">Pro koho</a></div>
+      <div class="nav__item"><a class="nav__link" href="#partneri">Pro koho</a></div>
       <div class="nav__item"><a class="nav__link" href="#zkusenosti">Zkušenosti</a></div>
       <div class="nav__item"><a class="nav__link" href="../group/">LAROBA GROUP</a></div>
     </nav>
@@ -111,14 +127,14 @@
     <img class="hero__bg" data-phone-fill src="../assets/g/hruba-1600.webp" srcset="../assets/g/hruba-780x975.webp 780w, ../assets/g/hruba-1200.webp 1200w, ../assets/g/hruba-1600.webp 1600w, ../assets/g/hruba.webp 2528w" sizes="100vw" alt="Hrubá stavba dvoupodlažního domu z cihelných bloků s lešením" style="--ly-pos: 55% 50%; --ly-pos-phone: 40% 50%" fetchpriority="high" data-source="generated">
     <div class="wrap"><div class="hero-text">
       <div class="hero__text">
-        <h1 id="hero-h">Hrubé stavby, střechy a&nbsp;rekonstrukce domů</h1>
-        <p class="hero__lead">LAROBA BUILD staví pro stavební firmy i&nbsp;soukromé investory. Od hotové základové desky po interiér, po celé ČR. Za&nbsp;7&nbsp;let jsme postavili desítky střech.</p>
+        <h1 id="hero-h">Stavíme na zkušenostech</h1>
+        <p class="hero__lead"><b>Hrubé stavby, střechy, rekonstrukce a&nbsp;fasády.</b> Řemeslná preciznost, technická odbornost a&nbsp;odpovědná realizace. Stavíme pro stavební firmy, developery, investory, firmy i&nbsp;soukromé klienty.</p>
         <div class="btn-row"><a class="btn btn--primary" href="#poptavka">Poptat stavbu</a><a class="btn btn--secondary" href="#prace">Co stavíme</a></div>
       </div>
       <dl class="hero__facts">
-        <div><dt>Praxe zakladatele</dt><dd>7 let</dd></div>
-        <div><dt>Kde stavíme</dt><dd>Celá Česká republika</dd></div>
-        <div><dt>Začínáme</dt><dd>Od hotové základové desky</dd></div>
+        <div><dt>Praxe na dálničních mostech</dt><dd>7 let</dd></div>
+        <div><dt>Kde stavíme</dt><dd>Pardubický a Královéhradecký kraj</dd></div>
+        <div><dt>Větší projekty</dt><dd>Po celé ČR</dd></div>
         <div><dt>Telefon</dt><dd><a href="tel:+420792330303">792 330 303</a></dd></div>
       </dl>
     </div></div>
@@ -128,27 +144,27 @@
   <section class="section" id="prace" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="prace-h">
     <div class="wrap mo-pc__grid">
       <div class="mo-pc__text">
-        <h2 id="prace-h">Stavby, střechy a interiéry</h2>
+        <h2 id="prace-h">Komplexní řešení stavebních prací</h2>
         <ol class="mo-pc__steps">
           <li class="mo-pc__step">
-            <h3>Hrubé stavby</h3>
-            <p>Zdivo, stropy a věnce rodinných domů i developerských projektů. Na hotovou základovou desku navážeme.</p>
+            <h3>Hrubé stavby a developerské projekty</h3>
+            <p>Hrubé stavby rodinných domů, bytových objektů a developerských projektů. Pro investory, developery i stavební firmy po etapách.</p>
             <figure class="mo-pc__visual"><img src="../assets/g/zdivo-1200.webp" alt="Zdivo z cihelných bloků s bedněním věnce, vodováhou a zednickou lžící" width="2528" height="1696" data-source="generated"></figure>
           </li>
           <li class="mo-pc__step">
-            <h3>Střechy</h3>
-            <p>Krovy, laťování a krytiny. Máme za sebou desítky střech, i technicky náročných.</p>
+            <h3>Střechy a střešní konstrukce</h3>
+            <p>Nové střechy, rekonstrukce krovů i technicky náročné projekty. Precizní detaily a dlouhá životnost.</p>
             <figure class="mo-pc__visual"><img src="../assets/g/strecha-1200.webp" alt="Rozpracovaná střecha s laťováním a antracitovými taškami" width="2528" height="1696" data-source="generated"></figure>
           </li>
           <li class="mo-pc__step">
-            <h3>Rekonstrukce a zateplení</h3>
-            <p>Modernizace rodinných domů, změny dispozic domů i skladů, zateplení a nové fasádní nátěry.</p>
-            <figure class="mo-pc__visual"><img src="../assets/g/fasada-1200.webp" alt="Zateplení fasády rodinného domu polystyrenovými deskami, část už s omítkou" width="2528" height="1696" data-source="generated"></figure>
+            <h3>Rekonstrukce a modernizace</h3>
+            <p>Celkové i dílčí rekonstrukce domů, bytů, komerčních a provozních prostor podle dnešních nároků na komfort.</p>
+            <figure class="mo-pc__visual"><img src="../assets/g/interier-1200.webp" alt="Dokončený interiér rekonstruovaného domu se světlou dřevěnou podlahou a schodištěm" width="2528" height="1696" data-source="generated"></figure>
           </li>
           <li class="mo-pc__step">
-            <h3>Dlažby a dokončení interiérů</h3>
-            <p>Venkovní i vnitřní dlažby a finální úpravy. Dům předáme připravený k bydlení.</p>
-            <figure class="mo-pc__visual"><img src="../assets/g/dlazba-1200.webp" alt="Čerstvě položená velkoformátová dlažba s klínky ve spárách" width="2528" height="1696" data-source="generated"></figure>
+            <h3>Zateplování a fasády</h3>
+            <p>Zateplovací systémy, rekonstrukce fasád a nové nátěry. Správný postup, úspora energie a hezký dům.</p>
+            <figure class="mo-pc__visual"><img src="../assets/g/fasada-1200.webp" alt="Zateplení fasády rodinného domu polystyrenovými deskami, část už s omítkou" width="2528" height="1696" data-source="generated"></figure>
           </li>
         </ol>
       </div>
@@ -156,27 +172,17 @@
     </div>
   </section>
 
-  <section class="section ground-inverse" id="pro-koho" aria-labelledby="pro-koho-h">
-    <div class="wrap grid grid--top fill">
-      <div class="span-5">
-        <div class="section-head">
-          <h2 id="pro-koho-h">Stavíme pro firmy i&nbsp;investory</h2>
-          <p>Velikost týmu přizpůsobíme zakázce. Na každou stavbu dohlíží vedení osobně.</p>
-        </div>
-        <div class="clients">
-          <div>
-            <h3>Stavební firmy</h3>
-            <p>Převezmeme celou etapu projektu, když vám chybí kapacita.</p>
-            <ul class="ticks"><li>Hrubé stavby developerských projektů</li><li>Střechy a dílčí etapy</li><li>Pružná velikost týmu</li></ul>
-          </div>
-          <div>
-            <h3>Soukromí investoři</h3>
-            <p>Postavíme nebo opravíme dům podle vašich představ.</p>
-            <ul class="ticks"><li>Rekonstrukce rodinných domů</li><li>Zateplení a nová fasáda</li><li>Dokončení interiéru</li></ul>
-          </div>
-        </div>
+  <section class="section" id="dalsi" aria-labelledby="dalsi-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="dalsi-h">Další stavební práce</h2>
+        <p>Rozsah, postupy i&nbsp;organizaci přizpůsobíme projektové dokumentaci, investorovi a&nbsp;podmínkám stavby. K&nbsp;investici klienta přistupujeme s&nbsp;respektem.</p>
       </div>
-      <div class="frame frame--photo frame--fill span-6 start-7"><img class="frame__img" src="../assets/g/interier-1200.webp" alt="Dokončený interiér domu se světlou dřevěnou podlahou a schodištěm" loading="lazy" data-source="generated"></div>
+      <div class="grid svcs">
+        <article class="svc span-4"><div class="svc__img"><img src="../assets/g/dispozice-1200.webp" alt="Nový průraz v cihelné zdi s ocelovým překladem a sádrokartonová příčka" loading="lazy" data-source="generated"></div><h3>Dispoziční změny a stavební úpravy</h3><p>Úpravy dispozic domů, komerčních objektů, skladů a provozů. Funkční řešení pro dnešek i budoucnost.</p></article>
+        <article class="svc span-4"><div class="svc__img"><img src="../assets/g/beton-1200.webp" alt="Čerstvě betonovaná deska vedle armovací sítě v bednění" loading="lazy" data-source="generated"></div><h3>Betonářské a železobetonářské práce</h3><p>Betonáž a armování se zkušeností z dopravních a vodohospodářských staveb.</p></article>
+        <article class="svc span-4"><div class="svc__img"><img src="../assets/g/dlazba-1200.webp" alt="Čerstvě položená velkoformátová dlažba s klínky ve spárách" loading="lazy" data-source="generated"></div><h3>Dokončovací stavební práce</h3><p>Vnitřní a venkovní dlažby a obklady. Hlídáme podklad, postup i životnost materiálu.</p></article>
+      </div>
     </div>
   </section>
 
@@ -184,53 +190,126 @@
     <div class="wrap grid grid--top fill">
       <div class="span-5">
         <div class="section-head">
-          <h2 id="zkusenosti-h">Začínali jsme na dálničních mostech</h2>
-          <p>Zakladatel prošel betonáží a armováním na mostech i plavebních komorách. Tu přesnost dnes vozíme na každou stavbu.</p>
+          <h2 id="zkusenosti-h">Zkušenosti, na kterých stavíme</h2>
+          <p>Vycházíme z&nbsp;dlouholeté praxe v&nbsp;pozemním i&nbsp;inženýrském stavitelství. Díky tomu vidíme technické souvislosti a&nbsp;najdeme řešení i&nbsp;v&nbsp;nestandardní situaci.</p>
         </div>
         <ul class="portfolio">
-          <li>Desítky střech</li><li>Hrubé stavby developerských projektů</li>
-          <li>Rekonstrukce rodinných domů</li><li>Změny dispozic domů a skladů</li>
-          <li>Zateplení a fasádní nátěry</li><li>Venkovní a vnitřní dlažby</li>
-          <li>Dokončení interiérů</li><li>Mosty a plavební komory</li>
+          <li>7 let výstavby dálničních mostů</li><li>Armování na vodohospodářských stavbách</li>
+          <li>Hrubé stavby developerských projektů</li><li>Desítky realizovaných střech</li>
+          <li>Rekonstrukce rodinných domů</li><li>Zateplení a obnova fasád</li>
         </ul>
+        <p class="quote">Kvalita stavby začíná tam, kam po dokončení už není vidět.</p>
       </div>
       <figure class="develop span-6 start-7" data-moment="picture-develops"><img src="../assets/g/most-1200.webp" alt="Armatura a bednění pilířů dálničního mostu, v pozadí jeřáb" width="2528" height="1696" loading="lazy" data-source="generated"></figure>
     </div>
   </section>
 
-  <section class="section" id="poptavka" aria-labelledby="poptavka-h">
-    <div class="wrap grid grid--top fill">
+  <section class="section" id="kvalita" aria-labelledby="kvalita-h">
+    <div class="wrap grid grid--top">
       <div class="span-5 stack-5">
         <div class="section-head">
-          <h2 id="poptavka-h">Poptávka stavby</h2>
-          <p>Ozveme se do dvou pracovních dnů a domluvíme prohlídku. Nebo volejte <a class="link" href="tel:+420792330303">792 330 303</a>.</p>
+          <h2 id="kvalita-h">Proč spolupracovat s&nbsp;LAROBA BUILD?</h2>
+          <p>Ve stavebnictví rozhodují detaily. Komplikace nejsou důvod k&nbsp;výmluvám, ale k&nbsp;odbornému posouzení a&nbsp;řešení. Chceme odvést práci, za kterou si dlouhodobě stojíme.</p>
         </div>
-        <form class="form" action="mailto:build@laroba.example" method="post" enctype="text/plain" data-sending="Odesíláme" data-failed="Poptávku se nepodařilo odeslat. Zkuste to znovu, nebo zavolejte." data-sent="Poptávka je odeslaná. Ozveme se do dvou pracovních dnů.">
-          <div class="field"><label for="f-typ">Typ zakázky</label>
-            <select id="f-typ" name="typ" required>
-              <option>Hrubá stavba</option>
-              <option>Střecha</option>
-              <option>Rekonstrukce nebo změna dispozice</option>
-              <option>Zateplení a fasáda</option>
-              <option>Dlažby a dokončení interiéru</option>
-              <option>Etapa pro stavební firmu</option>
-            </select></div>
-          <div class="field"><label for="f-name">Jméno nebo firma</label>
-            <input id="f-name" name="jmeno" type="text" autocomplete="name" required aria-describedby="f-name-err">
-            <p class="field__error" id="f-name-err" hidden>Napište jméno nebo název firmy.</p></div>
-          <div class="field"><label for="f-email">E-mail</label>
-            <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">
-            <p class="field__error" id="f-email-err" hidden>Napište e-mail se zavináčem, třeba jan@firma.cz.</p></div>
-          <div class="field"><label for="f-tel">Telefon</label>
-            <input id="f-tel" name="telefon" type="tel" autocomplete="tel" inputmode="tel"></div>
-          <div class="field"><label for="f-msg">Co a kde chcete stavět</label>
-            <textarea id="f-msg" name="popis" rows="3" required aria-describedby="f-msg-err"></textarea>
-            <p class="field__error" id="f-msg-err" hidden>Napište pár slov, třeba zateplení domu 150 m², jaro 2027.</p></div>
-          <div class="btn-row"><button class="btn btn--primary" type="submit">Poslat poptávku</button></div>
+        <div class="frame frame--photo why__img"><img class="frame__img" src="../assets/g/plany-1200.webp" alt="Stavební plány, bílá helma a skládací metr na stole na stavbě" loading="lazy" data-source="generated"></div>
+      </div>
+      <ul class="why span-6 start-7">
+        <li>Dlouholetá praxe ve stavebnictví</li>
+        <li>Zkušenosti s technicky náročnými stavbami</li>
+        <li>Individuální přístup ke každému projektu</li>
+        <li>Správné technologické postupy</li>
+        <li>Řemeslná preciznost a odpovědnost</li>
+        <li>Respekt k investici a požadavkům klienta</li>
+        <li>Transparentní cenové podmínky</li>
+        <li>Otevřená komunikace během stavby</li>
+        <li>Dlouhodobá spolupráce s firmami a developery</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section ground-inverse" id="partneri" aria-labelledby="partneri-h">
+    <div class="wrap grid grid--top fill">
+      <div class="span-5">
+        <div class="section-head">
+          <h2 id="partneri-h">Partnerství pro stavební firmy a&nbsp;developery</h2>
+          <p>Rozumíme koordinaci profesí, návaznosti etap a&nbsp;důležitosti termínů. Dlouhodobé partnerství má pro nás větší hodnotu než jednorázová zakázka.</p>
+        </div>
+        <div class="clients">
+          <div>
+            <h3>Dílčí celky i&nbsp;celé etapy</h3>
+            <p>Převezmeme část rozsáhlejšího projektu. Spolupráce stojí na odbornosti, spolehlivosti a&nbsp;respektu.</p>
+          </div>
+          <div>
+            <h3>Od stavby až po předání</h3>
+            <p>S&nbsp;divizí <a class="link" href="../c/">LAROBA CLEAN</a> zajistíme i&nbsp;postavební a&nbsp;předávací úklid. Stavbu i&nbsp;přípravu k&nbsp;užívání koordinujete s&nbsp;jednou firmou.</p>
+          </div>
+        </div>
+      </div>
+      <div class="frame frame--photo frame--fill span-6 start-7"><img class="frame__img" src="../assets/g/krov-1200.webp" alt="Nový dřevěný krov rodinného domu proti modré obloze" loading="lazy" data-source="generated"></div>
+    </div>
+  </section>
+
+  <section class="section" id="poptavka" aria-labelledby="poptavka-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5 stack-5">
+        <div class="section-head">
+          <h2 id="poptavka-h">Hledáte spolehlivého stavebního partnera?</h2>
+          <p>Developerský projekt, rekonstrukce nebo konkrétní stavební záměr. Vyplňte poptávku a&nbsp;domluvíme nezávaznou konzultaci s&nbsp;naším specialistou. Nebo volejte <a class="link" href="tel:+420792330303">792 330 303</a>.</p>
+          <p class="t-small muted">Hlavně Pardubický a&nbsp;Královéhradecký kraj, větší projekty i&nbsp;jinde v&nbsp;ČR.</p>
+        </div>
+        <div class="frame frame--photo form__img"><img class="frame__img" src="../assets/g/dum-1200.webp" alt="Dokončený rodinný dům se světlou fasádou a antracitovou střechou" loading="lazy" data-source="generated"></div>
+      </div>
+      <div class="span-6 start-7">
+        <form class="form qform" action="mailto:build@laroba.example" method="post" enctype="text/plain" data-fix="Opravte {n} pole." data-sending="Odesíláme" data-failed="Poptávku se nepodařilo odeslat. Zkuste to znovu, nebo zavolejte." data-sent="Poptávka je odeslaná. Ozveme se do dvou pracovních dnů.">
+          <fieldset>
+            <legend><i>1</i>Jakou divizi potřebujete?</legend>
+            <div class="q-cards">
+              <label class="q-card"><input type="radio" name="divize" value="CLEAN" ><span class="q-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.4 2.6a1 1 0 0 1 0 1.4l-5.1 5.1 1.6 1.6a1 1 0 0 1 0 1.4l-1 1-6-6 1-1a1 1 0 0 1 1.4 0l1.6 1.6L18 2.6a1 1 0 0 1 1.4 0ZM8.3 8.6l6.1 6.1c-.6 2.6-2.6 5.3-5.6 6.8a1 1 0 0 1-1.1-.2l-.7-.7 1.7-2.6-2.6 1.7-1.2-1.2 1.7-2.6-2.6 1.7-.9-.9a1 1 0 0 1-.2-1.1c1.5-3 4.2-5 6.8-5.6Z"/></svg></span><b>LAROBA CLEAN</b><small>Úklidové služby</small></label>
+              <label class="q-card"><input type="radio" name="divize" value="BUILD" checked><span class="q-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.3 2.3a1 1 0 0 1 1.4 0l9 8.4a1 1 0 0 1-.7 1.8h-1.5V21a1 1 0 0 1-1 1h-4.2v-6.2H9.7V22H5.5a1 1 0 0 1-1-1v-8.5H3a1 1 0 0 1-.7-1.8l9-8.4Z"/></svg></span><b>LAROBA BUILD</b><small>Stavební práce</small></label>
+            </div>
+          </fieldset>
+          <fieldset class="q-clean">
+            <legend><i>2</i>Jaký úklid hledáte?</legend>
+            <div class="q-row"><span>Jak často</span><div class="q-chips">
+              <label class="q-chip"><input type="radio" name="uklid" value="Jednorázový" checked><span>Jednorázový</span></label>
+              <label class="q-chip"><input type="radio" name="uklid" value="Pravidelný"><span>Pravidelný</span></label>
+            </div></div>
+            <div class="q-row"><span>Co uklidit</span><div class="q-chips">
+              <label class="q-chip"><input type="radio" name="prostor" value="Domácnost" checked><span>Domácnost</span></label>
+              <label class="q-chip"><input type="radio" name="prostor" value="Kanceláře"><span>Kanceláře</span></label>
+              <label class="q-chip"><input type="radio" name="prostor" value="Sklady"><span>Sklady</span></label>
+              <label class="q-chip"><input type="radio" name="prostor" value="Jiné"><span>Jiné</span></label>
+            </div></div>
+          </fieldset>
+          <fieldset class="q-build">
+            <legend><i>2</i>Co potřebujete postavit?</legend>
+            <div class="q-chips">
+              <label class="q-chip"><input type="radio" name="stavba" value="Střecha" checked><span>Střecha</span></label>
+              <label class="q-chip"><input type="radio" name="stavba" value="Rekonstrukce"><span>Rekonstrukce</span></label>
+              <label class="q-chip"><input type="radio" name="stavba" value="Hrubá stavba"><span>Hrubá stavba</span></label>
+              <label class="q-chip"><input type="radio" name="stavba" value="Jiné"><span>Jiné</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend><i>3</i>Kam se vám ozveme?</legend>
+            <div class="q-fields">
+              <div class="field"><label for="f-name">Jméno nebo firma</label>
+                <input id="f-name" name="jmeno" type="text" autocomplete="name" required aria-describedby="f-name-err">
+                <p class="field__error" id="f-name-err" hidden>Napište jméno nebo firmu.</p></div>
+              <div class="field"><label for="f-tel">Telefon</label>
+                <input id="f-tel" name="telefon" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="f-tel-err">
+                <p class="field__error" id="f-tel-err" hidden>Napište telefon, ať vám můžeme zavolat.</p></div>
+              <div class="field"><label for="f-email">E-mail (nepovinné)</label>
+                <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" aria-describedby="f-email-err">
+                <p class="field__error" id="f-email-err" hidden>Napište e-mail se zavináčem, třeba jana@firma.cz.</p></div>
+              <div class="field"><label for="f-msg">Pár slov k zakázce (nepovinné)</label>
+                <textarea id="f-msg" name="zprava" rows="1"></textarea></div>
+            </div>
+          </fieldset>
+          <div class="btn-row"><button class="btn btn--primary" type="submit">Odeslat nezávaznou poptávku</button></div>
           <p class="form__status" role="status" data-form-status></p>
         </form>
       </div>
-      <div class="frame frame--photo frame--fill span-6 start-7"><img class="frame__img" src="../assets/g/dum-1200.webp" alt="Dokončený rodinný dům se světlou fasádou a antracitovou střechou" loading="lazy" data-source="generated"></div>
     </div>
   </section>
 </main>
@@ -238,14 +317,14 @@
 <footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
   <div class="wrap">
     <div class="closing__cta close--type">
-      <div class="section-head"><h2 id="close-h">Od hrubé stavby k&nbsp;poslednímu detailu</h2><p class="t-lead">Popište nám stavbu. Ozveme se a domluvíme prohlídku.</p></div>
+      <div class="section-head"><h2 id="close-h">Za každou stavbou stojí lidé</h2><p class="t-lead">Vážíme si poctivého řemesla a&nbsp;důvěry klientů. Domluvte si nezávaznou konzultaci.</p></div>
       <a class="btn btn--primary btn--xl" href="#poptavka">Poptat stavbu</a>
     </div>
     <div class="closing__links">
       <div class="grid">
         <div class="span-4 stack-4">
           <a class="nav__logo logo" href="#top" aria-label="LAROBA BUILD, na začátek stránky"><img src="../assets/logo/laroba-build-white.png" alt="LAROBA BUILD" width="475" height="120"></a>
-          <p class="footer__lede">Stavební divize rodinné skupiny LAROBA GROUP. Stavíme po celé České republice.</p>
+          <p class="footer__lede">LAROBA BUILD, součást LAROBA GROUP. Pardubický a&nbsp;Královéhradecký kraj, větší projekty po celé ČR.</p>
         </div>
         <div class="span-3 start-7 footer__col"><h3>LAROBA GROUP</h3><ul><li><a href="../group/">Hlavní stránka</a></li><li><a href="../c/">LAROBA CLEAN</a></li></ul></div>
         <div class="span-3 footer__col"><h3>Kontakt</h3><ul><li><a href="tel:+420792330303">792 330 303</a></li><li><a href="#poptavka">Poptávkový formulář</a></li></ul></div>
@@ -265,5 +344,6 @@
 <script type="module" src="../assets/system.js"></script>
 <script type="module" src="../assets/motion/motion.js"></script>
 <script type="module" src="../assets/layout/layout.js"></script>
+<script src="../assets/laroba/form.js" defer></script>
 </body>
 </html>

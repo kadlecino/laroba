@@ -1,0 +1,42 @@
+/* LAROBA enquiry form: pick the division, then the kind of work, then the contact. Uses the page's own tokens. */
+.qform { background: #fff; color: #1f2a2c; padding: var(--s-5); border-radius: var(--r-lg); gap: var(--s-4); --q-acc: #00a6ad; --q-acc-dark: #00737a; }
+.qform > fieldset, .qform > .q-fields { grid-column: 1 / -1; }
+.qform fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 10px; }
+.qform legend { padding: 0; margin-bottom: 10px; font-weight: 600; font-size: 15px; display: flex; align-items: center; gap: 10px; }
+.qform legend i { font-style: normal; display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #1f2a2c; color: #fff; font-size: 12px; font-weight: 700; }
+.q-cards { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); }
+.q-card { position: relative; display: grid; grid-template-columns: 44px 1fr; align-items: center; column-gap: 12px; padding: 14px 16px; border: 2px solid #dfe3e4; border-radius: 14px; cursor: pointer; transition: border-color .2s, background .2s, transform .2s; }
+.q-card:hover { border-color: #9fd3d6; transform: translateY(-2px); }
+.q-card input, .q-chip input { position: absolute; opacity: 0; pointer-events: none; }
+.q-card .q-ic { grid-row: span 2; width: 44px; height: 44px; border-radius: 50%; background: #e3f3f4; color: var(--q-acc-dark); display: grid; place-items: center; transition: background .2s, color .2s; }
+.q-card .q-ic svg { width: 22px; height: 22px; }
+.q-card b { font-size: 15px; letter-spacing: .02em; }
+.q-card small { font-size: 13px; color: #5a6366; }
+.q-card:has(input:checked) { border-color: var(--q-acc); background: #f0fafa; }
+.q-card:has(input:checked) .q-ic { background: var(--q-acc); color: #fff; }
+.q-card:has(input:focus-visible), .q-chip:has(input:focus-visible) { outline: 2px solid #1f2a2c; outline-offset: 2px; }
+.q-row { display: grid; gap: 8px; align-content: start; }
+.q-clean { grid-template-columns: auto 1fr; column-gap: var(--s-5); }
+.q-clean legend { grid-column: 1 / -1; }
+@media (max-width: 639px) { .q-clean { grid-template-columns: 1fr; } }
+.q-row > span { font-size: 13px; color: #5a6366; }
+.q-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.q-chip { position: relative; cursor: pointer; }
+.q-chip span { display: inline-block; padding: 9px 16px; border: 1.5px solid #cfd6d7; border-radius: 999px; font-size: 14px; font-weight: 500; transition: background .2s, border-color .2s, color .2s; }
+.q-chip:hover span { border-color: var(--q-acc); }
+.q-chip input:checked + span { background: #1f2a2c; border-color: #1f2a2c; color: #fff; }
+/* only the questions of the chosen division show */
+.qform:has(input[name="divize"][value="CLEAN"]:checked) .q-build,
+.qform:has(input[name="divize"][value="BUILD"]:checked) .q-clean { display: none; }
+.qform .q-step--in { animation: q-in .35s cubic-bezier(.2,.7,.2,1); }
+@keyframes q-in { from { opacity: 0; transform: translateY(6px); } }
+.q-fields { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3) var(--s-4); }
+.q-fields .field:has(textarea) { grid-column: 2; }
+.qform .field label { color: #1f2a2c; }
+.qform .field :is(input, textarea) { background: #f6f8f8; color: #1f2a2c; min-height: 48px; font-size: 16px; }
+.qform textarea { min-height: 44px; height: 44px; resize: vertical; }
+.qform .field :is(input) { min-height: 44px; }
+.qform .btn-row, .qform .btn-row .btn { width: 100%; justify-content: center; }
+.qform .q-note { margin: 0; font-size: 13px; color: #5a6366; text-align: center; }
+@media (max-width: 639px) { .qform { padding: var(--s-4); } .q-cards, .q-fields { grid-template-columns: 1fr; } .q-fields .field:has(textarea) { grid-column: auto; } .q-card { grid-template-columns: 36px 1fr; padding: 10px 12px; } .q-card .q-ic { width: 36px; height: 36px; } }
+@media (prefers-reduced-motion: reduce) { .q-card, .q-chip span { transition: none; } .qform .q-step--in { animation: none; } }

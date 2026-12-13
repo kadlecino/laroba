@@ -82,12 +82,30 @@
   @media (max-width: 639px) { .offer__card { padding: var(--s-5); } .offer__card dl > div { grid-template-columns: 1fr; gap: 2px; } }
   /* the enquiry form on a white card */
   #poptavka .form { background: #fff; padding: var(--s-5); border-radius: var(--r-lg); gap: var(--s-4); box-shadow: 0 1px 0 var(--line); }
-  #poptavka .form input, #poptavka .form textarea { min-height: 50px; font-size: 16px; }
   #poptavka .form .btn-row, #poptavka .form .btn-row .btn { width: 100%; justify-content: center; }
   .form__note { grid-column: 1 / -1; margin: 0; font-size: 14px; color: var(--muted); }
-  .form textarea { min-height: 92px; }
-  .form .field:has(textarea) { grid-column: 1 / -1; }
+  /* more services: five photo cards on the dark ground */
+  #nabidka > .wrap { height: 100%; display: flex; flex-direction: column; justify-content: center; }
+  .svcs { margin-top: var(--s-5); row-gap: var(--s-5); }
+  .svc h3 { margin-top: var(--s-3) !important; }
+  #proc h2 { font-size: clamp(32px, 3vw, 44px); }
+  #proc .reasons { gap: var(--s-3); margin-top: var(--s-5); }
+  #proc .reasons h3 { font-size: 20px; }
+  #proc .reasons__n { width: 30px; height: 30px; margin-bottom: var(--s-2); }
+  .svc h3 { font-size: 21px; margin-top: var(--s-4); }
+  .svc p { margin-top: var(--s-2); color: #d4dadb; font-size: 16px; }
+  .svc__img { border-radius: var(--r-lg); overflow: hidden; height: clamp(150px, 10.5vw, 180px); }
+  @media (max-width: 639px) { .svc__img { height: 150px; } .svcs { row-gap: var(--s-5); } }
+  .svc__img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+  .svc:hover .svc__img img { transform: scale(1.03); }
+  /* why us: nine short lines with a check */
+  .why { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+  .why li { position: relative; padding: 14px 0 14px 40px; border-top: 1px solid var(--line); font-size: 18px; font-weight: 500; }
+  .why li::before { content: ""; position: absolute; left: 0; top: 14px; width: 26px; height: 26px; border-radius: 50%; background: #e3f0f0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23075f63' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat; }
+  .why__img, .form__img { height: clamp(220px, 22vw, 340px); }
+  @media (max-width: 1023px) { .form__img { display: none; } .why li { font-size: 16px; } }
 </style>
+<link rel="stylesheet" href="../assets/laroba/form.css">
 </head>
 <body>
 <!-- deal: hero editorial (photographs in the headline) · nav-mega · moments pinned-chapters + picture-develops · close-type ·
@@ -103,15 +121,16 @@
         <div class="nav__menu">
           <div class="wrap grid">
             <div class="menu-col span-3">
-              <p class="t-label">Pravidelný úklid</p>
-              <a href="#sluzby">Kanceláře a zasedačky<span>Denně nebo pár dní v týdnu</span></a>
-              <a href="#sluzby">Haly a sklady<span>Strojní mytí podlah</span></a>
-              <a href="#sluzby">Domácnosti<span>Pravidelně i generálně</span></a>
+              <p class="t-label">Firmy a instituce</p>
+              <a href="#sluzby">Kanceláře a obchody<span>Pravidelná komplexní péče</span></a>
+              <a href="#sluzby">Sklady a provozy<span>Strojní mytí podlah</span></a>
+              <a href="#sluzby">Bytové domy a SVJ<span>Společné prostory</span></a>
             </div>
             <div class="menu-col span-3">
-              <p class="t-label">Jednorázově</p>
-              <a href="#sluzby">Okna a výlohy<span>Zevnitř i zvenku</span></a>
-              <a href="#poptavka">Poptávka úklidu<span>Prohlídka a cena zdarma</span></a>
+              <p class="t-label">Další služby</p>
+              <a href="#nabidka">Domácnosti<span>Pravidelně i jednorázově</span></a>
+              <a href="#nabidka">Po stavbě a vyklízení<span>Předání a odvoz odpadu</span></a>
+              <a href="#poptavka">Poptávka úklidu<span>Návštěva specialisty zdarma</span></a>
             </div>
             <a class="menu-card span-3 start-10" href="#sluzby">
               <div class="panel"><img class="frame__img" src="img/stroj-1200.webp" alt="Strojně umytá podlaha skladové haly s mycím strojem" loading="lazy" data-source="generated"></div>
@@ -121,8 +140,8 @@
           </div>
         </div>
       </div>
-      <div class="nav__item"><a class="nav__link" href="#proc">Proč my</a></div>
-      <div class="nav__item"><a class="nav__link" href="#otazky">Otázky</a></div>
+      <div class="nav__item"><a class="nav__link" href="#proc">Kvalita</a></div>
+      <div class="nav__item"><a class="nav__link" href="#otazky">Proč my</a></div>
       <div class="nav__item"><a class="nav__link" href="#poptavka">Kontakt</a></div>
       <div class="nav__item"><a class="nav__link" href="../group/">LAROBA GROUP</a></div>
     </nav>
@@ -139,10 +158,10 @@
   <section class="hero hero--editorial hero--pano" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text hero__in">
       <div class="grid hero__top">
-        <h1 id="hero-h" class="span-7">Úklid firem, kanceláří a&nbsp;domácností</h1>
+        <h1 id="hero-h" class="span-7">Čistota, která má svůj standard</h1>
         <div class="span-4 start-9 hero__side">
-          <p class="hero__lead">Méně starostí, více času na to, co je důležité. Uklízíme v Pardubickém a Královéhradeckém kraji, pravidelně, generálně i&nbsp;jednorázově.</p>
-          <div class="btn-row"><a class="btn btn--primary" href="#poptavka">Poptat úklid</a><a class="btn btn--secondary" href="#sluzby">Co uklízíme</a></div>
+          <p class="hero__lead"><b>Profesionální úklidové služby. Řízená kvalita. Spolehlivé partnerství.</b> Uklízíme firmy, instituce, průmyslové objekty i&nbsp;domácnosti v&nbsp;Pardubickém a&nbsp;Královéhradeckém kraji.</p>
+          <div class="btn-row"><a class="btn btn--primary" href="#poptavka">Poptat úklid</a><a class="btn btn--secondary" href="#sluzby">Naše služby</a></div>
         </div>
       </div>
       <figure class="hero__pano"><picture><source media="(max-width: 639px)" srcset="img/office-780.webp"><img src="img/office.webp" srcset="img/office-1200.webp 1200w, img/office-1600.webp 1600w, img/office.webp 2800w" sizes="(max-width: 1023px) 100vw, 1280px" alt="Uklizená světlá kancelář v ranním slunci, vyleštěná podlaha, stoly a rostliny" fetchpriority="high" data-source="generated"></picture></figure>
@@ -153,27 +172,27 @@
   <section class="section" id="sluzby" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="sluzby-h">
     <div class="wrap mo-pc__grid">
       <div class="mo-pc__text">
-        <h2 id="sluzby-h">Úklid pro každý typ prostor</h2>
+        <h2 id="sluzby-h">Komplexní řešení úklidových služeb</h2>
         <ol class="mo-pc__steps">
           <li class="mo-pc__step">
-            <h3>Kanceláře a zasedačky</h3>
-            <p>Stoly, podlahy, kuchyňky a toalety. Zasedačku připravíme tak, aby šla hned použít.</p>
+            <h3>Administrativní a komerční prostory</h3>
+            <p>Kanceláře, administrativní budovy, obchody, showroomy a provozovny. Čisté a reprezentativní prostředí pro zaměstnance, partnery i zákazníky.</p>
             <figure class="mo-pc__visual"><img src="img/porada-1200.webp" alt="Utřený bílý stůl, šedý hadřík, rozprašovač a notebook u okna" width="2528" height="1696" data-source="generated"></figure>
           </li>
           <li class="mo-pc__step">
-            <h3>Výrobní haly a sklady</h3>
-            <p>Podlahy myjeme strojem, mezi směnami nebo o víkendu, aby provoz neměl prostoje.</p>
+            <h3>Průmyslové a skladové prostory</h3>
+            <p>Sklady, provozní prostory a sociální zázemí. Úklid přizpůsobíme režimu provozu, podlahy myjeme strojem.</p>
             <figure class="mo-pc__visual"><img src="img/stroj-1200.webp" alt="Strojně umytá podlaha skladové haly se žlutými čarami a mycím strojem" width="2528" height="1696" data-source="generated"></figure>
           </li>
           <li class="mo-pc__step">
-            <h3>Domácnosti a byty</h3>
-            <p>Pravidelný i generální úklid, před nastěhováním, po vystěhování a po rekonstrukci. Respektujeme vaše soukromí.</p>
-            <figure class="mo-pc__visual"><img src="../assets/g/interier-1200.webp" alt="Uklizený světlý obývací prostor domu s dřevěnou podlahou a schodištěm" width="2528" height="1696" data-source="generated"></figure>
+            <h3>Zdravotnická a školská zařízení</h3>
+            <p>Prostory se zvýšenými nároky na hygienu. Dodržujeme postupy a hygienické standardy daného zařízení.</p>
+            <figure class="mo-pc__visual"><img src="../assets/g/klinika-1200.webp" alt="Čistá chodba zdravotnického zařízení s lesklou podlahou a čekacími židlemi" width="2528" height="1696" data-source="generated"></figure>
           </li>
           <li class="mo-pc__step">
-            <h3>Okna, koberce a čalounění</h3>
-            <p>Okna, rámy, žaluzie i sítě proti hmyzu. Čistíme koberce, čalounění a hloubkově podlahy.</p>
-            <figure class="mo-pc__visual"><img src="img/vyloha-1200.webp" alt="Umytá výloha obchodu na náměstí, pod ní stěrka a kbelík" width="2528" height="1696" data-source="generated"></figure>
+            <h3>Bytové domy a společné prostory</h3>
+            <p>Pravidelná údržba vchodů, schodišť a chodeb. Dlouhodobě spolupracujeme se SVJ, družstvy i správci nemovitostí.</p>
+            <figure class="mo-pc__visual"><img src="../assets/g/vchod-1200.webp" alt="Čistý vstup bytového domu s poštovními schránkami a schodištěm" width="2528" height="1696" data-source="generated"></figure>
           </li>
         </ol>
       </div>
@@ -184,28 +203,15 @@
   <section class="section ground-inverse" id="nabidka" aria-labelledby="nabidka-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="nabidka-h">Úklid firem a domácností</h2>
-        <p>Pravidelně, generálně i jednorázově. Rozsah se liší podle dohody, náš zájem ne.</p>
+        <h2 id="nabidka-h">Další úklidové služby</h2>
+        <p>Rozsah, četnost i&nbsp;postupy nastavíme podle vašich prostor a&nbsp;provozu. Přebíráme odpovědnost za organizaci, provedení i&nbsp;kontrolu kvality.</p>
       </div>
-      <div class="grid offer">
-        <div class="offer__card span-6">
-          <h3>Firmy a instituce</h3>
-          <dl>
-            <div><dt>Pravidelný úklid</dt><dd>Kanceláře, sklady, společné prostory domů a SVJ.</dd></div>
-            <div><dt>Generální úklid</dt><dd>Hloubkový úklid celé budovy, třeba jednou ročně.</dd></div>
-            <div><dt>Jednorázový úklid</dt><dd>Po stavbě, po havárii nebo před otevřením provozu.</dd></div>
-          </dl>
-          <p class="offer__for">Kanceláře, sklady, SVJ, zdravotnická zařízení, hotely, penziony, eventové prostory a developerské projekty.</p>
-        </div>
-        <div class="offer__card span-6">
-          <h3>Domácnosti</h3>
-          <dl>
-            <div><dt>Pravidelný úklid</dt><dd>Byt nebo dům každý týden nebo podle dohody.</dd></div>
-            <div><dt>Generální úklid</dt><dd>Velký úklid celého domova, třeba na jaře.</dd></div>
-            <div><dt>Jednorázový úklid</dt><dd>Po rekonstrukci, před nastěhováním a po vystěhování.</dd></div>
-          </dl>
-          <p class="offer__for">Byty, rodinné domy, ubytování na AirBNB a vyklízení nemovitostí.</p>
-        </div>
+      <div class="grid svcs">
+        <article class="svc span-4"><div class="svc__img"><img src="../assets/g/novostavba-1200.webp" alt="Nový prázdný byt po úklidu se složenou ochrannou fólií a kbelíkem" loading="lazy" data-source="generated"></div><h3>Postavební a předávací úklidy</h3><p>Po stavbě, rekonstrukci a modernizaci. Pro stavební firmy, developery i investory.</p></article>
+        <article class="svc span-4"><div class="svc__img"><img src="../assets/g/svatba-1200.webp" alt="Uklizený svatební sál ve stodole s prostřenými stoly" loading="lazy" data-source="generated"></div><h3>Eventová a ubytovací zařízení</h3><p>Svatební areály, společenské prostory a ubytování. Úklid sladíme s harmonogramem akcí.</p></article>
+        <article class="svc span-4"><div class="svc__img"><img src="../assets/g/koberec-1200.webp" alt="Stroj na tepování koberců s čerstvě vyčištěným pruhem koberce" loading="lazy" data-source="generated"></div><h3>Generální a specializované úklidy</h3><p>Strojové čištění podlah, mytí oken a prosklených ploch, koberce a čalounění.</p></article>
+        <article class="svc span-6"><div class="svc__img"><img src="../assets/g/vyklizeni-1200.webp" alt="Vyklizená místnost se složenými krabicemi a pytli u dveří" loading="lazy" data-source="generated"></div><h3>Vyklízecí práce</h3><p>Komerční objekty, kanceláře, sklady i byty. Odvoz a likvidaci odpadu zajistíme podle dohody.</p></article>
+        <article class="svc span-6"><div class="svc__img"><img src="../assets/g/interier-1200.webp" alt="Uklizený světlý obývací prostor domu s dřevěnou podlahou a schodištěm" loading="lazy" data-source="generated"></div><h3>Úklid domácností</h3><p>Pravidelný, jednorázový i generální úklid domů a bytů. Stejná péče jako u firemních klientů.</p></article>
       </div>
     </div>
   </section>
@@ -214,14 +220,13 @@
     <div class="wrap grid grid--top fill">
       <div class="span-5">
         <div class="section-head">
-          <h2 id="proc-h">Proč zákazníci volí LAROBA CLEAN</h2>
-          <p>Uklízíme pět let, od kanceláří po svatební areál. Úklid nemusíte organizovat ani hlídat.</p>
+          <h2 id="proc-h">Kvalitu neslibujeme. Systematicky ji kontrolujeme.</h2>
+          <p>Kvalita je umět sjednaný standard dlouhodobě udržet.</p>
         </div>
         <div class="reasons">
-          <div><span class="reasons__n">01</span><h3>Vedoucí týmu</h3><p>Každý úklid organizuje a kontroluje vedoucí týmu, ne jen odpracovaný čas.</p></div>
-          <div><span class="reasons__n">02</span><h3>Osobní dohled</h3><p>Manažerka dělá namátkové kontroly a reklamace řeší s vámi osobně.</p></div>
-          <div><span class="reasons__n">03</span><h3>Vlastní technika</h3><p>Stroje i chemii vozíme s sebou. Vybíráme ji podle účinku, ceny a dopadu na přírodu.</p></div>
-          <div><span class="reasons__n">04</span><h3>Stejný respekt</h3><p>Malá domácnost u nás má stejnou péči jako velká firma.</p></div>
+          <div><span class="reasons__n">01</span><h3>Team leader u každého týmu</h3><p>Dohlíží na organizaci práce, postupy a&nbsp;výsledek. Do kontroly se zapojuje i&nbsp;vedení firmy.</p></div>
+          <div><span class="reasons__n">02</span><h3>Nemusíte nic organizovat</h3><p>Pracovníky ani provozní záležitosti nemusíte řešit každý den. To je naše práce.</p></div>
+          <div><span class="reasons__n">03</span><h3>Odpovědnost neseme my</h3><p>Případné nedostatky řešíme otevřeně a&nbsp;rychle napravíme. Za službu odpovídá naše firma, ne klient.</p></div>
         </div>
       </div>
       <div class="frame frame--photo frame--fill span-6 start-7"><img class="frame__img" src="img/hadriky-1200.webp" alt="Složené tyrkysové a šedé mikrovláknové hadříky a rozprašovače na úklidovém vozíku" loading="lazy" data-source="generated"></div>
@@ -231,8 +236,8 @@
   <section class="section" id="rano" aria-labelledby="rano-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="rano-h">Uklizeno, než ráno přijdete</h2>
-        <p>Uklízíme večer, brzy ráno nebo o víkendu. Vy najdete čisté schodiště, chodby i kanceláře a úklid nikoho neruší.</p>
+        <h2 id="rano-h">Partnerství postavené na důvěře</h2>
+        <p>Nechceme být jen dalším dodavatelem. Chceme rozumět vašemu provozu a&nbsp;hledat řešení. Spolupráci průběžně vyhodnocujeme a&nbsp;přizpůsobujeme. Dlouhodobá spokojenost je pro nás víc než jednorázový obchod.</p>
       </div>
       <figure class="develop" data-moment="picture-develops"><img src="img/schody-1600.webp" srcset="img/schody-1200.webp 1200w, img/schody-1600.webp 1600w" sizes="(max-width: 1023px) 100vw, 1280px" alt="Čisté kamenné schodiště kancelářské budovy s vyleštěným zábradlím v ranním světle" width="2528" height="1696" loading="lazy" data-source="generated"></figure>
     </div>
@@ -240,56 +245,88 @@
 
   <section class="section ground-surface" id="otazky" aria-labelledby="otazky-h">
     <div class="wrap grid grid--top">
-      <div class="span-5">
+      <div class="span-5 stack-5">
         <div class="section-head">
-          <h2 id="otazky-h">Otázky k úklidu</h2>
-          <p>Nenašli jste odpověď? Zavolejte na <a class="link" href="tel:+420792330303">792 330 303</a>.</p>
+          <h2 id="otazky-h">Proč spolupracovat s&nbsp;LAROBA CLEAN?</h2>
+          <p>Za kvalitou stojí lidé. Budujeme organizované týmy a&nbsp;vedeme je k&nbsp;samostatnosti, pečlivosti a&nbsp;odpovědnosti.</p>
         </div>
+        <div class="frame frame--photo why__img"><img class="frame__img" src="img/chodba-1200.webp" alt="Čerstvě vytřená chodba kancelářské budovy s mopem u zdi" loading="lazy" data-source="generated"></div>
       </div>
-      <div class="span-6 start-7">
-        <div class="frame frame--photo"><img class="frame__img" src="img/chodba-1200.webp" alt="Čerstvě vytřená chodba kancelářské budovy s mopem u zdi" loading="lazy" data-source="generated"></div>
-      <div class="faq" data-assumed>
-        <div class="faq__item"><h3>Uklízíte i domácnosti?</h3><p>Ano. Pravidelně, generálně, před nastěhováním i po rekonstrukci.</p></div>
-        <div class="faq__item"><h3>Uklízíte i večer a o víkendu?</h3><p>Ano. Většinu firem uklízíme po pracovní době, aby úklid nikoho nerušil.</p></div>
-        <div class="faq__item"><h3>Zvládnete úklid po havárii?</h3><p>Ano. Po havárii zvládneme uklidit i velké prostory v krátkém čase.</p></div>
-                <div class="faq__item"><h3>Kde všude uklízíte?</h3><p>V celém Pardubickém a Královéhradeckém kraji. Mimo region po domluvě o cestovních nákladech.</p></div>
-      </div>
-      </div>
+      <ul class="why span-6 start-7">
+        <li>Komplexní zajištění a organizace úklidu</li>
+        <li>Spolupráce nastavená podle vašeho provozu</li>
+        <li>Systematická kontrola kvality</li>
+        <li>Koordinace pracovníků a personální záležitosti</li>
+        <li>Flexibilita při změnách provozu</li>
+        <li>Profesionální vybavení a úklidová chemie</li>
+        <li>Transparentní cenové podmínky</li>
+        <li>Přímá komunikace s odpovědnou osobou</li>
+        <li>Stabilní a dlouhodobá partnerství</li>
+      </ul>
     </div>
   </section>
 
   <section class="section" id="poptavka" aria-labelledby="poptavka-h">
-    <div class="wrap grid grid--top fill">
+    <div class="wrap grid grid--top">
       <div class="span-5 stack-5">
         <div class="section-head">
-          <h2 id="poptavka-h">Poptávka úklidu</h2>
-          <p>Vyberte, o jaký úklid jde. Ozveme se do dvou pracovních dnů a domluvíme prohlídku.</p>
+          <h2 id="poptavka-h">Hledáte spolehlivého partnera pro úklid?</h2>
+          <p>Nový dodavatel, velký projekt nebo lepší systém úklidu. Vyplňte poptávku a&nbsp;domluvíme nezávaznou návštěvu našeho specialisty. Nebo volejte <a class="link" href="tel:+420792330303">792 330 303</a>.</p>
+          <p class="t-small muted">Uklízíme hlavně v&nbsp;Pardubickém a&nbsp;Královéhradeckém kraji. Větší projekty i&nbsp;jinde v&nbsp;ČR po dohodě.</p>
         </div>
-        <form class="form" action="mailto:poptavka@laroba.example" method="post" enctype="text/plain" data-sending="Odesíláme" data-failed="Poptávku se nepodařilo odeslat. Zkuste to znovu, nebo zavolejte." data-sent="Poptávka je odeslaná. Ozveme se do dvou pracovních dnů.">
-          <div class="field"><label for="f-typ">Typ poptávky</label>
-            <select id="f-typ" name="typ" required>
-              <option>Pravidelný úklid firmy</option>
-              <option>Pravidelný úklid domácnosti</option>
-              <option>Generální nebo jednorázový úklid</option>
-              <option>Mytí oken, koberců a čalounění</option>
-              <option>Úklid po stavbě nebo havárii</option>
-            </select></div>
-          <div class="field"><label for="f-email">E-mail</label>
-            <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">
-            <p class="field__error" id="f-email-err" hidden>Napište e-mail se zavináčem, třeba jana@firma.cz.</p></div>
-          <div class="field"><label for="f-name">Jméno nebo firma</label>
-            <input id="f-name" name="jmeno" type="text" autocomplete="name" required aria-describedby="f-name-err">
-            <p class="field__error" id="f-name-err" hidden>Napište své jméno.</p></div>
-          <div class="field"><label for="f-tel">Telefon</label>
-            <input id="f-tel" name="telefon" type="tel" autocomplete="tel" inputmode="tel"></div>
-          <div class="field"><label for="f-what">Co a jak často uklízet</label>
-            <textarea id="f-what" name="prostory" rows="4" required aria-describedby="f-what-err"></textarea>
-            <p class="field__error" id="f-what-err" hidden>Napište pár slov o prostorech, třeba kanceláře 300 m², 3× týdně.</p></div>
-          <div class="btn-row"><button class="btn btn--primary" type="submit">Odeslat poptávku</button></div>
+        <div class="frame frame--photo form__img"><img class="frame__img" src="../assets/g/clean-okna-1200.webp" alt="Umytá okna kanceláře" loading="lazy" data-source="generated"></div>
+      </div>
+      <div class="span-6 start-7">
+        <form class="form qform" action="mailto:poptavka@laroba.example" method="post" enctype="text/plain" data-fix="Opravte {n} pole." data-sending="Odesíláme" data-failed="Poptávku se nepodařilo odeslat. Zkuste to znovu, nebo zavolejte." data-sent="Poptávka je odeslaná. Ozveme se do dvou pracovních dnů.">
+          <fieldset>
+            <legend><i>1</i>Jakou divizi potřebujete?</legend>
+            <div class="q-cards">
+              <label class="q-card"><input type="radio" name="divize" value="CLEAN" checked><span class="q-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.4 2.6a1 1 0 0 1 0 1.4l-5.1 5.1 1.6 1.6a1 1 0 0 1 0 1.4l-1 1-6-6 1-1a1 1 0 0 1 1.4 0l1.6 1.6L18 2.6a1 1 0 0 1 1.4 0ZM8.3 8.6l6.1 6.1c-.6 2.6-2.6 5.3-5.6 6.8a1 1 0 0 1-1.1-.2l-.7-.7 1.7-2.6-2.6 1.7-1.2-1.2 1.7-2.6-2.6 1.7-.9-.9a1 1 0 0 1-.2-1.1c1.5-3 4.2-5 6.8-5.6Z"/></svg></span><b>LAROBA CLEAN</b><small>Úklidové služby</small></label>
+              <label class="q-card"><input type="radio" name="divize" value="BUILD" ><span class="q-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.3 2.3a1 1 0 0 1 1.4 0l9 8.4a1 1 0 0 1-.7 1.8h-1.5V21a1 1 0 0 1-1 1h-4.2v-6.2H9.7V22H5.5a1 1 0 0 1-1-1v-8.5H3a1 1 0 0 1-.7-1.8l9-8.4Z"/></svg></span><b>LAROBA BUILD</b><small>Stavební práce</small></label>
+            </div>
+          </fieldset>
+          <fieldset class="q-clean">
+            <legend><i>2</i>Jaký úklid hledáte?</legend>
+            <div class="q-row"><span>Jak často</span><div class="q-chips">
+              <label class="q-chip"><input type="radio" name="uklid" value="Jednorázový" checked><span>Jednorázový</span></label>
+              <label class="q-chip"><input type="radio" name="uklid" value="Pravidelný"><span>Pravidelný</span></label>
+            </div></div>
+            <div class="q-row"><span>Co uklidit</span><div class="q-chips">
+              <label class="q-chip"><input type="radio" name="prostor" value="Domácnost" checked><span>Domácnost</span></label>
+              <label class="q-chip"><input type="radio" name="prostor" value="Kanceláře"><span>Kanceláře</span></label>
+              <label class="q-chip"><input type="radio" name="prostor" value="Sklady"><span>Sklady</span></label>
+              <label class="q-chip"><input type="radio" name="prostor" value="Jiné"><span>Jiné</span></label>
+            </div></div>
+          </fieldset>
+          <fieldset class="q-build">
+            <legend><i>2</i>Co potřebujete postavit?</legend>
+            <div class="q-chips">
+              <label class="q-chip"><input type="radio" name="stavba" value="Střecha" checked><span>Střecha</span></label>
+              <label class="q-chip"><input type="radio" name="stavba" value="Rekonstrukce"><span>Rekonstrukce</span></label>
+              <label class="q-chip"><input type="radio" name="stavba" value="Hrubá stavba"><span>Hrubá stavba</span></label>
+              <label class="q-chip"><input type="radio" name="stavba" value="Jiné"><span>Jiné</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend><i>3</i>Kam se vám ozveme?</legend>
+            <div class="q-fields">
+              <div class="field"><label for="f-name">Jméno nebo firma</label>
+                <input id="f-name" name="jmeno" type="text" autocomplete="name" required aria-describedby="f-name-err">
+                <p class="field__error" id="f-name-err" hidden>Napište jméno nebo firmu.</p></div>
+              <div class="field"><label for="f-tel">Telefon</label>
+                <input id="f-tel" name="telefon" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="f-tel-err">
+                <p class="field__error" id="f-tel-err" hidden>Napište telefon, ať vám můžeme zavolat.</p></div>
+              <div class="field"><label for="f-email">E-mail (nepovinné)</label>
+                <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" aria-describedby="f-email-err">
+                <p class="field__error" id="f-email-err" hidden>Napište e-mail se zavináčem, třeba jana@firma.cz.</p></div>
+              <div class="field"><label for="f-msg">Pár slov k zakázce (nepovinné)</label>
+                <textarea id="f-msg" name="zprava" rows="1"></textarea></div>
+            </div>
+          </fieldset>
+          <div class="btn-row"><button class="btn btn--primary" type="submit">Odeslat nezávaznou poptávku</button></div>
           <p class="form__status" role="status" data-form-status></p>
         </form>
       </div>
-      <div class="frame frame--photo frame--fill span-6 start-7"><img class="frame__img" src="img/schody-1200.webp" alt="Čisté schodiště kancelářské budovy s vyleštěným zábradlím" loading="lazy" data-source="generated"></div>
     </div>
   </section>
 </main>
@@ -297,16 +334,16 @@
 <footer class="footer closing ground-inverse" id="contact" aria-labelledby="close-h">
   <div class="wrap">
     <div class="closing__cta close--type">
-      <div class="section-head"><h2 id="close-h">Domluvte si prohlídku prostor</h2><p class="t-lead">Přijedeme, prohlédneme prostory a do dvou dnů pošleme cenu.</p></div>
+      <div class="section-head"><h2 id="close-h">Domluvte si návštěvu specialisty</h2><p class="t-lead">Nezávazně. Přijedeme, prohlédneme prostory a&nbsp;navrhneme řešení.</p></div>
       <a class="btn btn--primary btn--xl" href="#poptavka">Poptat úklid<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
     </div>
     <div class="closing__links">
       <div class="grid">
         <div class="span-4 stack-4">
           <a class="nav__logo logo" href="#top" aria-label="LAROBA CLEAN, na začátek stránky"><img src="../assets/logo/laroba-clean-white.png" alt="LAROBA CLEAN" width="474" height="120"></a>
-          <p class="footer__lede">Úklidová divize LAROBA GROUP. Pardubický a Královéhradecký kraj.</p>
+          <p class="footer__lede">LAROBA CLEAN, součást LAROBA GROUP. Pardubický a&nbsp;Královéhradecký kraj.</p>
         </div>
-        <div class="span-3 start-7 footer__col"><h3>Služby</h3><ul><li><a href="#sluzby">Kanceláře</a></li><li><a href="#sluzby">Haly a sklady</a></li><li><a href="#nabidka">Domácnosti a okna</a></li></ul></div>
+        <div class="span-3 start-7 footer__col"><h3>Služby</h3><ul><li><a href="#sluzby">Firmy a sklady</a></li><li><a href="#sluzby">Bytové domy a SVJ</a></li><li><a href="#nabidka">Domácnosti a další služby</a></li></ul></div>
         <div class="span-3 footer__col"><h3>Kontakt</h3><ul><li><a href="tel:+420792330303">792 330 303</a></li><li><a href="#poptavka">Poptávkový formulář</a></li><li><a href="../group/">LAROBA GROUP</a></li><li><a href="../build/">LAROBA BUILD</a></li></ul></div>
       </div>
       <div class="footer__legal">
@@ -324,5 +361,6 @@
 <script type="module" src="../assets/system.js"></script>
 <script type="module" src="../assets/motion/motion.js"></script>
 <script type="module" src="../assets/layout/layout.js"></script>
+<script src="../assets/laroba/form.js" defer></script>
 </body>
 </html>

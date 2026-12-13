@@ -1,0 +1,49 @@
+        <form class="form qform" action="mailto:poptavka@laroba.example" method="post" enctype="text/plain" data-fix="Opravte {n} pole." data-sending="Odesíláme" data-failed="Poptávku se nepodařilo odeslat. Zkuste to znovu, nebo zavolejte." data-sent="Poptávka je odeslaná. Ozveme se do dvou pracovních dnů.">
+          <fieldset>
+            <legend><i>1</i>Jakou divizi potřebujete?</legend>
+            <div class="q-cards">
+              <label class="q-card"><input type="radio" name="divize" value="CLEAN" %CLEAN%><span class="q-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.4 2.6a1 1 0 0 1 0 1.4l-5.1 5.1 1.6 1.6a1 1 0 0 1 0 1.4l-1 1-6-6 1-1a1 1 0 0 1 1.4 0l1.6 1.6L18 2.6a1 1 0 0 1 1.4 0ZM8.3 8.6l6.1 6.1c-.6 2.6-2.6 5.3-5.6 6.8a1 1 0 0 1-1.1-.2l-.7-.7 1.7-2.6-2.6 1.7-1.2-1.2 1.7-2.6-2.6 1.7-.9-.9a1 1 0 0 1-.2-1.1c1.5-3 4.2-5 6.8-5.6Z"/></svg></span><b>LAROBA CLEAN</b><small>Úklidové služby</small></label>
+              <label class="q-card"><input type="radio" name="divize" value="BUILD" %BUILD%><span class="q-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.3 2.3a1 1 0 0 1 1.4 0l9 8.4a1 1 0 0 1-.7 1.8h-1.5V21a1 1 0 0 1-1 1h-4.2v-6.2H9.7V22H5.5a1 1 0 0 1-1-1v-8.5H3a1 1 0 0 1-.7-1.8l9-8.4Z"/></svg></span><b>LAROBA BUILD</b><small>Stavební práce</small></label>
+            </div>
+          </fieldset>
+          <fieldset class="q-clean">
+            <legend><i>2</i>Jaký úklid hledáte?</legend>
+            <div class="q-row"><span>Jak často</span><div class="q-chips">
+              <label class="q-chip"><input type="radio" name="uklid" value="Jednorázový" checked><span>Jednorázový</span></label>
+              <label class="q-chip"><input type="radio" name="uklid" value="Pravidelný"><span>Pravidelný</span></label>
+            </div></div>
+            <div class="q-row"><span>Co uklidit</span><div class="q-chips">
+              <label class="q-chip"><input type="radio" name="prostor" value="Domácnost" checked><span>Domácnost</span></label>
+              <label class="q-chip"><input type="radio" name="prostor" value="Kanceláře"><span>Kanceláře</span></label>
+              <label class="q-chip"><input type="radio" name="prostor" value="Sklady"><span>Sklady</span></label>
+              <label class="q-chip"><input type="radio" name="prostor" value="Jiné"><span>Jiné</span></label>
+            </div></div>
+          </fieldset>
+          <fieldset class="q-build">
+            <legend><i>2</i>Co potřebujete postavit?</legend>
+            <div class="q-chips">
+              <label class="q-chip"><input type="radio" name="stavba" value="Střecha" checked><span>Střecha</span></label>
+              <label class="q-chip"><input type="radio" name="stavba" value="Rekonstrukce"><span>Rekonstrukce</span></label>
+              <label class="q-chip"><input type="radio" name="stavba" value="Hrubá stavba"><span>Hrubá stavba</span></label>
+              <label class="q-chip"><input type="radio" name="stavba" value="Jiné"><span>Jiné</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend><i>3</i>Kam se vám ozveme?</legend>
+            <div class="q-fields">
+              <div class="field"><label for="f-name">Jméno nebo firma</label>
+                <input id="f-name" name="jmeno" type="text" autocomplete="name" required aria-describedby="f-name-err">
+                <p class="field__error" id="f-name-err" hidden>Napište jméno nebo firmu.</p></div>
+              <div class="field"><label for="f-tel">Telefon</label>
+                <input id="f-tel" name="telefon" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="f-tel-err">
+                <p class="field__error" id="f-tel-err" hidden>Napište telefon, ať vám můžeme zavolat.</p></div>
+              <div class="field"><label for="f-email">E-mail (nepovinné)</label>
+                <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" aria-describedby="f-email-err">
+                <p class="field__error" id="f-email-err" hidden>Napište e-mail se zavináčem, třeba jana@firma.cz.</p></div>
+              <div class="field"><label for="f-msg">Pár slov k zakázce (nepovinné)</label>
+                <textarea id="f-msg" name="zprava" rows="1"></textarea></div>
+            </div>
+          </fieldset>
+          <div class="btn-row"><button class="btn btn--primary" type="submit">Odeslat nezávaznou poptávku</button></div>
+          <p class="form__status" role="status" data-form-status></p>
+        </form>
